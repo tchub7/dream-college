@@ -1,45 +1,42 @@
 import type { Metadata } from 'next';
 import {
   Inter,
-  Martian_Mono,
   Mona_Sans,
+  Martian_Mono,
   Spline_Sans_Mono,
 } from 'next/font/google';
+
 import './globals.css';
 import { cn } from '@/lib/utils';
-import Ribbon from '@/ribbon/Ribbon';
+import AppTheme from './provider/theme/AppTheme';
+import Ribbon from './provider/ribbon/Ribbon';
+import NavigationMenu from './navbar/NavigationMenu';
+import { BreakpointIndicator } from './provider/theme/BreakPointer';
+
+// Primary font: All application content
+const inter = Inter({
+  subsets: ['latin'],
+  variable: '--font-inter',
+});
 
 const monaSans = Mona_Sans({
   subsets: ['latin'],
   variable: '--font-mona-sans',
-  weight: ['200', '300', '400', '500', '600', '700', '800'],
-  display: 'swap',
-});
-
-const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-inter',
-  display: 'swap',
-  weight: ['100', '200', '300', '400', '500', '600', '700', '800'],
-});
-
-const splineSansMono = Spline_Sans_Mono({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700'],
-  variable: '--font-spline-sans-mono',
-  display: 'swap',
 });
 
 const martianMono = Martian_Mono({
   subsets: ['latin'],
-  weight: ['100', '200', '300', '400', '500', '600', '700', '800'],
   variable: '--font-martian-mono',
-  display: 'swap',
+});
+
+const splineSansMono = Spline_Sans_Mono({
+  subsets: ['latin'],
+  variable: '--font-spline-sans-mono',
 });
 
 export const metadata: Metadata = {
-  title: 'Dream College',
-  description: 'Dream College frontend application',
+  title: 'Dream Defence Academy',
+  description: 'Dream Defence Academy website',
 };
 
 export default function RootLayout({
@@ -50,12 +47,21 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={cn(
-        `${inter.variable} ${monaSans.variable} ${splineSansMono.variable} ${martianMono.variable} h-full antialiased`,
+        inter.variable,
+        monaSans.variable,
+        splineSansMono.variable,
+        martianMono.variable,
+        'h-full antialiased',
       )}>
-      <body className="min-h-full flex flex-col font-inter">
-        <Ribbon />
-        {children}
+      <body className="min-h-full flex flex-col font-sans ">
+        <AppTheme>
+          <Ribbon />
+          <NavigationMenu />
+          <BreakpointIndicator />
+          {children}
+        </AppTheme>
       </body>
     </html>
   );

@@ -42,7 +42,7 @@ function RibbonScrollWrapper({
   );
 
   return (
-    <section className={cn('relative w-full flex-1', className)}>
+    <section className={cn('relative w-full flex-1 flex', className)}>
       <div
         className={cn(
           'cursor-grab touch-pan-y overflow-hidden active:cursor-grabbing',

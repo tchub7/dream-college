@@ -5,6 +5,7 @@ import { ChevronRight } from 'lucide-react';
 import RibbonWrapper from './RibbonWrapper';
 import Link from 'next/link';
 import { RibbonMessage, RibbonMessages } from './JobNotification';
+import ThemeToggle from '../theme/ThemeToggle';
 
 interface RibbonProps {
   className?: string;
@@ -14,7 +15,8 @@ export default function Ribbon({ className }: RibbonProps) {
     <header
       className={cn(
         'fixed',
-        'bg-primary text-primary-foreground inset-x-0 z-100 flex h-7 items-center overflow-hidden text-xs',
+        // cyan and sky colors not from css file  from-sky-800  via-cyan-800  to-blue-800
+        'bg-linear-to-r from-sky-800  via-cyan-800 to-blue-800  text-brand-blue-50 inset-x-0 z-100 flex h-7  items-center overflow-hidden text-xs',
         className,
       )}
       role="region"
@@ -35,15 +37,16 @@ export default function Ribbon({ className }: RibbonProps) {
                 <span>{item.message}</span>
                 <Link
                   href={`/notifications?id=${item.id}`}
-                  className="ml-3 text-green-400 hover:underline"
+                  className="ml-3 bg-card text-card-foreground px-1 font-mona  rounded-2xl hover:underline"
                   target="_blank"
                   rel="noopener noreferrer">
-                  click here{' '}
+                  link{' '}
                 </Link>
               </div>
             ),
           )}
         </RibbonWrapper>
+        <ThemeToggle className={cn("zoom-105")} />
       </div>
     </header>
   );

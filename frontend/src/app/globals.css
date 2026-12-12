@@ -1,194 +1,535 @@
 @import 'tailwindcss';
-@import 'tw-animate-css';
-@import 'shadcn/tailwind.css';
 
-@custom-variant dark (&:is(.dark *));
+/* Enable Tailwind's dark: utilities when .dark exists on an ancestor. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ========================================================================
+   DREAM DEFENCE ACADEMY (DDA)
+   COLOR DESIGN SYSTEM
+
+   Architecture:
+   1. Primitive colors  = raw palette values
+   2. Brand tokens      = DDA identity
+   3. Semantic tokens   = UI meaning and theme behavior
+   4. Component tokens  = component-specific contrast decisions
+   ======================================================================== */
+
+/* ========================================================================
+   1. PRIMITIVE COLOR PALETTES
+   Keep these values stable across light and dark themes.
+   ======================================================================== */
 
 :root {
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(1 0 0);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
-  --radius: 0.625rem;
-  --shadow-x: 0px;
-  --shadow-y: 4px;
-  --shadow-blur: 8px;
-  --shadow-spread: -1px;
-  --shadow-opacity: 0.1;
-  --shadow-color: hsl(0 0% 0%);
-  --shadow-2xs: 0px 4px 8px -1px hsl(0 0% 0% / 0.05);
-  --shadow-xs: 0px 4px 8px -1px hsl(0 0% 0% / 0.05);
-  --shadow-sm:
-    0px 4px 8px -1px hsl(0 0% 0% / 0.1), 0px 1px 2px -2px hsl(0 0% 0% / 0.1);
-  --shadow:
-    0px 4px 8px -1px hsl(0 0% 0% / 0.1), 0px 1px 2px -2px hsl(0 0% 0% / 0.1);
-  --shadow-md:
-    0px 4px 8px -1px hsl(0 0% 0% / 0.1), 0px 2px 4px -2px hsl(0 0% 0% / 0.1);
-  --shadow-lg:
-    0px 4px 8px -1px hsl(0 0% 0% / 0.1), 0px 4px 6px -2px hsl(0 0% 0% / 0.1);
-  --shadow-xl:
-    0px 4px 8px -1px hsl(0 0% 0% / 0.1), 0px 8px 10px -2px hsl(0 0% 0% / 0.1);
-  --shadow-2xl: 0px 4px 8px -1px hsl(0 0% 0% / 0.25);
-  --tracking-normal: 0em;
-  --spacing: 0.25rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
+  /* DDA BRAND BLUE */
+  --brand-blue-50: #eff6ff;
+  --brand-blue-100: #dbeafe;
+  --brand-blue-200: #bedbff;
+  --brand-blue-300: #8ec5ff;
+  --brand-blue-400: #51a2ff;
+  --brand-blue-500: #2b7fff;
+  --brand-blue-600: #155dfc;
+  --brand-blue-700: #1447e6;
+  --brand-blue-800: #193cb8;
+  --brand-blue-900: #1c398e;
+  --brand-blue-950: #162456;
+
+  /* NEUTRAL - ZINC */
+  --brand-zinc-50: #fafafa;
+  --brand-zinc-100: #f4f4f5;
+  --brand-zinc-200: #e4e4e7;
+  --brand-zinc-300: #d4d4d8;
+  --brand-zinc-400: #9f9fa9;
+  --brand-zinc-500: #71717b;
+  --brand-zinc-600: #52525c;
+  --brand-zinc-700: #3f3f47;
+  --brand-zinc-800: #27272a;
+  --brand-zinc-900: #18181b;
+  --brand-zinc-950: #09090b;
+
+  /* SUCCESS - GREEN */
+  --status-green-50: #f0fdf4;
+  --status-green-100: #dcfce7;
+  --status-green-200: #bbf7d0;
+  --status-green-300: #86efac;
+  --status-green-400: #4ade80;
+  --status-green-500: #22c55e;
+  --status-green-600: #16a34a;
+  --status-green-700: #15803d;
+  --status-green-800: #166534;
+  --status-green-900: #14532d;
+  --status-green-950: #052e16;
+
+  /* WARNING - YELLOW / AMBER */
+  --status-yellow-50: #fffbeb;
+  --status-yellow-100: #fef3c7;
+  --status-yellow-200: #fde68a;
+  --status-yellow-300: #fcd34d;
+  --status-yellow-400: #fbbf24;
+  --status-yellow-500: #f59e0b;
+  --status-yellow-600: #d97706;
+  --status-yellow-700: #b45309;
+  --status-yellow-800: #92400e;
+  --status-yellow-900: #78350f;
+  --status-yellow-950: #451a03;
+
+  /* DANGER - RED */
+  --status-red-50: #fef2f2;
+  --status-red-100: #fee2e2;
+  --status-red-200: #fecaca;
+  --status-red-300: #fca5a5;
+  --status-red-400: #f87171;
+  --status-red-500: #ef4444;
+  --status-red-600: #dc2626;
+  --status-red-700: #b91c1c;
+  --status-red-800: #991b1b;
+  --status-red-900: #7f1d1d;
+  --status-red-950: #450a0a;
+
+  /* INFORMATION - BLUE */
+  --status-info-50: #eff6ff;
+  --status-info-100: #dbeafe;
+  --status-info-200: #bfdbfe;
+  --status-info-300: #93c5fd;
+  --status-info-400: #60a5fa;
+  --status-info-500: #3b82f6;
+  --status-info-600: #2563eb;
+  --status-info-700: #1d4ed8;
+  --status-info-800: #1e40af;
+  --status-info-900: #1e3a8a;
+  --status-info-950: #172554;
+
+  /* ABSOLUTE NEUTRALS */
+  --brand-white: #ffffff;
+  --brand-black: #0f0f0f;
+
+  /* DDA BRAND ROLES
+     These identify the brand palette; they are not UI surface tokens. */
+  --brand-primary: var(--brand-blue-700);
+  --brand-secondary: var(--brand-zinc-50);
+  --brand-accent: var(--brand-blue-200);
+  --brand-tertiary: var(--brand-blue-950);
 }
+
+/* ========================================================================
+   2. LIGHT THEME
+   Default theme. Use semantic tokens in components, not raw hex values.
+   ======================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Page */
+  --background: var(--brand-white);
+  --foreground: var(--brand-zinc-950);
+
+  /* Surfaces */
+  --surface: var(--brand-zinc-50);
+  --surface-foreground: var(--brand-zinc-900);
+  --surface-secondary: var(--brand-zinc-100);
+  --surface-secondary-foreground: var(--brand-zinc-900);
+
+  /* Cards */
+  --card: var(--brand-white);
+  --card-foreground: var(--brand-zinc-950);
+  --card-2: var(--brand-blue-50);
+  --card-2-foreground: var(--brand-blue-900);
+
+  /* Popovers and dialogs */
+  --popover: var(--brand-white);
+  --popover-foreground: var(--brand-zinc-950);
+  --overlay: rgb(9 9 11 / 48%);
+
+  /* Navbar */
+  --navbar: var(--brand-blue-900);
+  --navbar-foreground: var(--brand-zinc-50);
+  --navbar-hover: var(--brand-zinc-200);
+
+  /* Navbar CTA: intentionally inverted to stand out on the blue navbar. */
+  --button: var(--brand-white);
+  --button-foreground: var(--brand-blue-900);
+  --button-hover: var(--brand-blue-50);
+
+  /* Primary action: page-level primary buttons. */
+  --primary: var(--brand-blue-700);
+  --primary-foreground: var(--brand-white);
+  --primary-hover: var(--brand-blue-800);
+  --primary-active: var(--brand-blue-900);
+
+  /* Secondary action */
+  --secondary: var(--brand-zinc-100);
+  --secondary-foreground: var(--brand-zinc-900);
+  --secondary-hover: var(--brand-zinc-200);
+  --secondary-border: var(--brand-zinc-200);
+
+  /* Accent / selected surfaces */
+  --accent: var(--brand-blue-50);
+  --accent-foreground: var(--brand-blue-900);
+  --accent-border: var(--brand-blue-200);
+
+  /* Muted content */
+  --muted: var(--brand-zinc-100);
+  --muted-foreground: var(--brand-zinc-600);
+
+  /* Links */
+  --link: var(--brand-blue-700);
+  --link-hover: var(--brand-blue-900);
+
+  /* Form controls and focus */
+  --border: var(--brand-zinc-200);
+  --input: var(--brand-zinc-300);
+  --ring: var(--brand-blue-600);
+  --placeholder: var(--brand-zinc-500);
+  --disabled: var(--brand-zinc-100);
+  --disabled-foreground: var(--brand-zinc-500);
+
+  /* Selection */
+  --selection: var(--brand-blue-100);
+  --selection-foreground: var(--brand-blue-950);
+
+  /* Tables */
+  --table-header: var(--brand-zinc-50);
+  --table-header-foreground: var(--brand-zinc-700);
+  --table-row-hover: var(--brand-blue-50);
+
+  /* Success: solid and subtle variants */
+  --success: var(--status-green-700);
+  --success-foreground: var(--brand-white);
+  --success-subtle: var(--status-green-50);
+  --success-subtle-foreground: var(--status-green-800);
+  --success-border: var(--status-green-200);
+
+  /* Warning: solid and subtle variants */
+  --warning: var(--status-yellow-800);
+  --warning-foreground: var(--brand-white);
+  --warning-subtle: var(--status-yellow-50);
+  --warning-subtle-foreground: var(--status-yellow-900);
+  --warning-border: var(--status-yellow-200);
+
+  /* Danger: solid and subtle variants */
+  --danger: var(--status-red-700);
+  --danger-foreground: var(--brand-white);
+  --danger-subtle: var(--status-red-50);
+  --danger-subtle-foreground: var(--status-red-800);
+  --danger-border: var(--status-red-200);
+
+  /* Information: solid and subtle variants */
+  --info: var(--status-info-700);
+  --info-foreground: var(--brand-white);
+  --info-subtle: var(--status-info-50);
+  --info-subtle-foreground: var(--status-info-800);
+  --info-border: var(--status-info-200);
+
+  /* Decorative academic grid */
+  --grid-line: var(--brand-blue-900);
+
+   /* Default Sans & Mono */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono:
+    var(--font-spline-sans-mono), ui-monospace, SFMono-Regular, monospace;
+
+  /* Individual Usable Font Classes */
+  --font-inter: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mona: var(--font-mona-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-martian: var(--font-martian-mono), ui-monospace, monospace;
+  --font-spline: var(--font-spline-sans-mono), ui-monospace, monospace;
+}
+
+/* ========================================================================
+   3. DARK THEME
+   Brand primitives remain the same; semantic roles adapt for dark UI.
+   ======================================================================== */
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(1 0 0);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
-  --radius: 0.375rem;
-  --shadow-x: 0px;
-  --shadow-y: 4px;
-  --shadow-blur: 8px;
-  --shadow-spread: -1px;
-  --shadow-opacity: 0.1;
-  --shadow-color: hsl(0 0% 0%);
-  --shadow-2xs: 0px 4px 8px -1px hsl(0 0% 0% / 0.05);
-  --shadow-xs: 0px 4px 8px -1px hsl(0 0% 0% / 0.05);
-  --shadow-sm:
-    0px 4px 8px -1px hsl(0 0% 0% / 0.1), 0px 1px 2px -2px hsl(0 0% 0% / 0.1);
-  --shadow:
-    0px 4px 8px -1px hsl(0 0% 0% / 0.1), 0px 1px 2px -2px hsl(0 0% 0% / 0.1);
-  --shadow-md:
-    0px 4px 8px -1px hsl(0 0% 0% / 0.1), 0px 2px 4px -2px hsl(0 0% 0% / 0.1);
-  --shadow-lg:
-    0px 4px 8px -1px hsl(0 0% 0% / 0.1), 0px 4px 6px -2px hsl(0 0% 0% / 0.1);
-  --shadow-xl:
-    0px 4px 8px -1px hsl(0 0% 0% / 0.1), 0px 8px 10px -2px hsl(0 0% 0% / 0.1);
-  --shadow-2xl: 0px 4px 8px -1px hsl(0 0% 0% / 0.25);
+  color-scheme: dark;
+
+  /* Page */
+  --background: var(--brand-zinc-950);
+  --foreground: var(--brand-zinc-50);
+
+  /* Surfaces */
+  --surface: var(--brand-zinc-900);
+  --surface-foreground: var(--brand-zinc-50);
+  --surface-secondary: var(--brand-zinc-800);
+  --surface-secondary-foreground: var(--brand-zinc-50);
+
+  /* Cards */
+  --card: var(--brand-zinc-900);
+  --card-foreground: var(--brand-zinc-50);
+  --card-2: var(--brand-blue-950);
+  --card-2-foreground: var(--brand-blue-100);
+
+  /* Popovers and dialogs */
+  --popover: var(--brand-zinc-900);
+  --popover-foreground: var(--brand-zinc-50);
+  --overlay: rgb(0 0 0 / 68%);
+
+  /* Navbar */
+  --navbar: var(--brand-blue-950);
+  --navbar-foreground: var(--brand-white);
+
+  /* Navbar CTA remains inverted for a clear call to action. */
+  --button-cta: var(--brand-white);
+  --button-cta-foreground: var(--brand-blue-950);
+  --button-cta-hover: var(--brand-blue-100);
+
+  /* Primary action */
+  --primary: var(--brand-blue-600);
+  --primary-foreground: var(--brand-white);
+  --primary-hover: var(--brand-blue-500);
+  --primary-active: var(--brand-blue-700);
+
+  /* Secondary action */
+  --secondary: var(--brand-zinc-800);
+  --secondary-foreground: var(--brand-zinc-50);
+  --secondary-hover: var(--brand-zinc-700);
+  --secondary-border: var(--brand-zinc-700);
+
+  /* Accent / selected surfaces */
+  --accent: var(--brand-blue-950);
+  --accent-foreground: var(--brand-blue-100);
+  --accent-border: var(--brand-blue-800);
+
+  /* Muted content */
+  --muted: var(--brand-zinc-800);
+  --muted-foreground: var(--brand-zinc-400);
+
+  /* Links */
+  --link: var(--brand-blue-300);
+  --link-hover: var(--brand-blue-200);
+
+  /* Form controls and focus */
+  --border: var(--brand-zinc-800);
+  --input: var(--brand-zinc-700);
+  --ring: var(--brand-blue-400);
+  --placeholder: var(--brand-zinc-400);
+  --disabled: var(--brand-zinc-800);
+  --disabled-foreground: var(--brand-zinc-500);
+
+  /* Selection */
+  --selection: var(--brand-blue-900);
+  --selection-foreground: var(--brand-white);
+
+  /* Tables */
+  --table-header: var(--brand-zinc-900);
+  --table-header-foreground: var(--brand-zinc-300);
+  --table-row-hover: var(--brand-blue-950);
+
+  /* Success */
+  --success: var(--status-green-300);
+  --success-foreground: var(--status-green-950);
+  --success-subtle: var(--status-green-950);
+  --success-subtle-foreground: var(--status-green-200);
+  --success-border: var(--status-green-800);
+
+  /* Warning */
+  --warning: var(--status-yellow-200);
+  --warning-foreground: var(--status-yellow-950);
+  --warning-subtle: var(--status-yellow-950);
+  --warning-subtle-foreground: var(--status-yellow-200);
+  --warning-border: var(--status-yellow-800);
+
+  /* Danger */
+  --danger: var(--status-red-300);
+  --danger-foreground: var(--status-red-950);
+  --danger-subtle: var(--status-red-950);
+  --danger-subtle-foreground: var(--status-red-200);
+  --danger-border: var(--status-red-800);
+
+  /* Information */
+  --info: var(--status-info-300);
+  --info-foreground: var(--status-info-950);
+  --info-subtle: var(--status-info-950);
+  --info-subtle-foreground: var(--status-info-200);
+  --info-border: var(--status-info-800);
+
+  /* Decorative academic grid */
+  --grid-line: var(--brand-white);
 }
 
+/* ========================================================================
+   4. TAILWIND CSS V4 THEME MAPPING
+   Generates utilities such as bg-primary, text-card-foreground,
+   bg-success-subtle, border-danger-border, and bg-brand-blue-700.
+   ======================================================================== */
+
 @theme inline {
+  /* Brand blue utilities */
+  --color-brand-blue-50: var(--brand-blue-50);
+  --color-brand-blue-100: var(--brand-blue-100);
+  --color-brand-blue-200: var(--brand-blue-200);
+  --color-brand-blue-300: var(--brand-blue-300);
+  --color-brand-blue-400: var(--brand-blue-400);
+  --color-brand-blue-500: var(--brand-blue-500);
+  --color-brand-blue-600: var(--brand-blue-600);
+  --color-brand-blue-700: var(--brand-blue-700);
+  --color-brand-blue-800: var(--brand-blue-800);
+  --color-brand-blue-900: var(--brand-blue-900);
+  --color-brand-blue-950: var(--brand-blue-950);
+
+  /* Brand zinc utilities */
+  --color-brand-zinc-50: var(--brand-zinc-50);
+  --color-brand-zinc-100: var(--brand-zinc-100);
+  --color-brand-zinc-200: var(--brand-zinc-200);
+  --color-brand-zinc-300: var(--brand-zinc-300);
+  --color-brand-zinc-400: var(--brand-zinc-400);
+  --color-brand-zinc-500: var(--brand-zinc-500);
+  --color-brand-zinc-600: var(--brand-zinc-600);
+  --color-brand-zinc-700: var(--brand-zinc-700);
+  --color-brand-zinc-800: var(--brand-zinc-800);
+  --color-brand-zinc-900: var(--brand-zinc-900);
+  --color-brand-zinc-950: var(--brand-zinc-950);
+
+  /* Page and surfaces */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-foreground: var(--surface-foreground);
+  --color-surface-secondary: var(--surface-secondary);
+  --color-surface-secondary-foreground: var(--surface-secondary-foreground);
+
+  /* Cards and overlays */
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
+  --color-card-2: var(--card-2);
+  --color-card-2-foreground: var(--card-2-foreground);
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
+
+  /* Navbar and its contrasting CTA */
+  --color-navbar: var(--navbar);
+  --color-navbar-foreground: var(--navbar-foreground);
+  --color-navbar-cta: var(--navbar-cta);
+  --color-navbar-cta-foreground: var(--navbar-cta-foreground);
+  --color-navbar-cta-hover: var(--navbar-cta-hover);
+
+  /* Actions */
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-active: var(--primary-active);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
+  --color-secondary-hover: var(--secondary-hover);
+  --color-secondary-border: var(--secondary-border);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
+  --color-accent-border: var(--accent-border);
+
+  /* Text, links, borders and controls */
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-link: var(--link);
+  --color-link-hover: var(--link-hover);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
+  --color-placeholder: var(--placeholder);
+  --color-disabled: var(--disabled);
+  --color-disabled-foreground: var(--disabled-foreground);
+  --color-selection: var(--selection);
+  --color-selection-foreground: var(--selection-foreground);
 
-  /************************************* fonts ***************************************/
-  --font-sans:
-    var(--font-inter), var(--font-mona-sans), ui-sans-serif, sans-serif;
+  /* Tables */
+  --color-table-header: var(--table-header);
+  --color-table-header-foreground: var(--table-header-foreground);
+  --color-table-row-hover: var(--table-row-hover);
+
+  /* Success */
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-success-subtle: var(--success-subtle);
+  --color-success-subtle-foreground: var(--success-subtle-foreground);
+  --color-success-border: var(--success-border);
+
+  /* Warning */
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-warning-subtle: var(--warning-subtle);
+  --color-warning-subtle-foreground: var(--warning-subtle-foreground);
+  --color-warning-border: var(--warning-border);
+
+  /* Danger */
+  --color-danger: var(--danger);
+  --color-danger-foreground: var(--danger-foreground);
+  --color-danger-subtle: var(--danger-subtle);
+  --color-danger-subtle-foreground: var(--danger-subtle-foreground);
+  --color-danger-border: var(--danger-border);
+
+  /* Information */
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-info-subtle: var(--info-subtle);
+  --color-info-subtle-foreground: var(--info-subtle-foreground);
+  --color-info-border: var(--info-border);
+
+  /* Default Sans & Mono */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono:
-    var(--font-spline-sans-mono), var(--font-martian-mono), ui-monospace,
-    monospace;
-  --font-inter: var(--font-inter), sans-serif;
-  --font-mona: var(--font-mona-sans), sans-serif;
-  --font-spline: var(--font-spline-sans-mono), monospace;
-  --font-martian: var(--font-martian-mono), monospace;
-  /************************************* fonts ***************************************/
+    var(--font-spline-sans-mono), ui-monospace, SFMono-Regular, monospace;
 
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-
-  --shadow-2xs: var(--shadow-2xs);
-  --shadow-xs: var(--shadow-xs);
-  --shadow-sm: var(--shadow-sm);
-  --shadow: var(--shadow);
-  --shadow-md: var(--shadow-md);
-  --shadow-lg: var(--shadow-lg);
-  --shadow-xl: var(--shadow-xl);
-  --shadow-2xl: var(--shadow-2xl);
-  --font-heading: var(--font-sans);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
+  /* Individual Usable Font Classes */
+  --font-inter: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mona: var(--font-mona-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-martian: var(--font-martian-mono), ui-monospace, monospace;
+  --font-spline: var(--font-spline-sans-mono), ui-monospace, monospace;
 }
 
-@layer base {
-  * {
-    @apply border-border outline-ring/50;
-  }
-  body {
-    @apply bg-background text-foreground;
-  }
-  html {
-    @apply font-sans;
-  }
+/* ========================================================================
+   5. GLOBAL STYLES
+   ======================================================================== */
+
+* {
+  @apply border-border;
+}
+
+html {
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-background text-foreground;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--selection);
+  color: var(--selection-foreground);
+}
+
+/* ========================================================================
+   6. DDA ACADEMIC GRID BACKGROUND
+   Grid color adapts to the active theme.
+   ======================================================================== */
+
+.academic-grid {
+  background-image:
+    linear-gradient(
+      to right,
+      color-mix(in srgb, var(--grid-line) 12%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--grid-line) 12%, transparent) 1px,
+      transparent 1px
+    );
+
+  background-size: 48px 48px;
+
+  /* Fade the grid towards the edges. */
+  mask-image: radial-gradient(ellipse at center, black 20%, transparent 85%);
+
+  -webkit-mask-image: radial-gradient(
+    ellipse at center,
+    black 20%,
+    transparent 85%
+  );
 }

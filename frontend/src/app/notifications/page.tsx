@@ -5,7 +5,7 @@ import {
   ExternalLink,
   ShieldCheck,
 } from 'lucide-react';
-import { JobNotifications } from '@/components/shared/notification/JobNotification';
+import { JobNotifications } from '../provider/ribbon/JobNotification';
 
 type NotificationPageProps = {
   searchParams: Promise<{
