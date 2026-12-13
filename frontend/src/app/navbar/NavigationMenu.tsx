@@ -142,7 +142,7 @@ export default function NavigationMenu({
           "w-10/12 min-w-90 rounded-full",
           "bg-navbar text-white",
           "shadow-md backdrop-blur-md",
-          "transition-all",
+          "overflow-hidden transition-all",
         )}
       >
         <section
@@ -167,22 +167,21 @@ export default function NavigationMenu({
                 />
               </div>
 
-              <div className="text-navbar-foreground flex h-full flex-col items-start justify-center leading-none select-none">
-                <span className="font-mona scale-y-120 transform-gpu text-sm font-black tracking-wider uppercase sm:text-lg sm:tracking-widest">
-                  <span className={cn("text-yellow-50")}>DREAM</span> DEFENCE
-                  ACADEMY
+              <div className="text-navbar-foreground flex h-full items-center justify-center leading-none select-none">
+                <span className="font-mona scale-y-140 transform-gpu text-3xl font-black tracking-wide uppercase sm:tracking-widest">
+                  DREAM
                 </span>
 
-                <div className="mt-0.75 flex w-full items-center text-[8px] font-semibold tracking-widest uppercase sm:text-[9px]">
-                  <span className="inline-flex grow items-center justify-center bg-green-600/40 px-0.75 py-1 whitespace-nowrap text-white">
+                <div className="ml-0.5 flex h-full w-full flex-col items-center justify-center text-[8px] font-light tracking-widest uppercase sm:text-[9px]">
+                  <span className="inline-flex w-full items-center justify-start bg-cyan-600/80 px-0.75 py-1 whitespace-nowrap text-white">
                     JUNIOR COLLEGE
                   </span>
-                  <span className="inline-flex grow items-center justify-center bg-rose-600/40 px-0.75 py-1 whitespace-nowrap text-white">
-                    JEE · NEET · EAPCET
+                  <span className="inline-flex w-full items-center justify-start bg-yellow-500/80 px-0.75 py-1 whitespace-nowrap text-white">
+                    DEFENEC ACADEMY
                   </span>
-                  <span className="inline-flex grow items-center justify-center bg-yellow-400/50 px-0.75 py-1 whitespace-nowrap text-white">
-                    NDA
-                  </span>
+                  {/* <span className="inline-flex w-full items-center justify-start bg-yellow-400/50 px-0.75 py-1 whitespace-nowrap text-white">
+                    JEE · NEET · NDA
+                  </span> */}
                 </div>
               </div>
             </Link>
@@ -249,25 +248,25 @@ export default function NavigationMenu({
                 Login
               </Link>
             )}
-
-            {/* MOBILE MENU TOGGLE (HAMBURGER) */}
-            <button
-              type="button"
-              onClick={() => setMobileOpen((prev) => !prev)}
-              className={cn(
-                "mr-3 flex cursor-pointer rounded-md p-2 transition-colors xl:hidden",
-                "bg-navbar-cta text-navbar-cta-foreground hover:bg-navbar-cta-hover",
-              )}
-              aria-expanded={mobileOpen}
-              aria-label="Toggle Menu"
-            >
-              {mobileOpen ? (
-                <X className="size-5" />
-              ) : (
-                <Menu className="size-5" />
-              )}
-            </button>
           </div>
+
+          {/* MOBILE MENU TOGGLE (HAMBURGER) */}
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            className={cn(
+              "mr-5 flex cursor-pointer rounded-md p-2 transition-colors xl:hidden",
+              "text-cta-foreground bg-cta hover:bg-cta-hover hover:text-cta-hover-foreground",
+            )}
+            aria-expanded={mobileOpen}
+            aria-label="Toggle Menu"
+          >
+            {mobileOpen ? (
+              <X className="size-5" />
+            ) : (
+              <Menu className="size-5" />
+            )}
+          </button>
         </section>
       </div>
 

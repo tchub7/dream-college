@@ -84,8 +84,8 @@ export default function DefenceForceCard({
       className={cn(
         "bg-background text-foreground relative flex h-full w-full flex-col overflow-hidden rounded-4xl transition-all duration-300 ease-in-out",
         isActive
-          ? "border-background scale-90 border-2 shadow-xl md:scale-100"
-          : "border-border scale-80 border shadow-sm hover:shadow-md",
+          ? "border-background scale-100 border-2 shadow-xl md:scale-100"
+          : "border-border scale-90 border shadow-sm hover:shadow-md",
       )}
     >
       {/* Top Section */}
