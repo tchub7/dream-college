@@ -61,7 +61,7 @@ export default function RootLayout({
           <Ribbon />
           <NavigationMenu />
           {children}
-          <BreakpointIndicator />
+          {/* <BreakpointIndicator /> */}
         </AppTheme>
       </body>
     </html>

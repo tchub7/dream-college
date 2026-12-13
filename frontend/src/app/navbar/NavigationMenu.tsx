@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Menu, X, Loader2 } from "lucide-react";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 
 import { cn } from "@/lib/utils";
 
@@ -17,6 +17,17 @@ interface NavLinkItem {
   name: string;
   href: string;
 }
+const SCROLL_CONFIG = {
+  /** Minimum px scroll delta before toggling visibility (frequency) */
+  frequency: 40,
+  /** Always show navbar when scrollY is within this px from top */
+  topOffset: 75,
+  /**
+   * false (default): scroll down hides navbar, scroll up shows navbar.
+   * true: scroll up hides navbar, scroll down shows navbar.
+   */
+  reverseDirection: false,
+} as const;
 
 const NAV_LINKS: readonly NavLinkItem[] = [
   { name: "About", href: "/about" },
@@ -40,6 +51,58 @@ export default function NavigationMenu({
   const [isMounted, setisMounted] = useState(false);
   const [isSigningOut, setIsSigningOut] = useState<boolean>(false);
 
+  // navigation slider
+  const [isNavVisible, setIsNavVisible] = useState<boolean>(true);
+  const lastScrollYRef = useRef<number>(0);
+  const accumulatedDeltaRef = useRef<number>(0);
+
+  useEffect(() => {
+    lastScrollYRef.current = window.scrollY;
+
+    const handleScroll = () => {
+      const currentY = window.scrollY;
+      const delta = currentY - lastScrollYRef.current;
+      lastScrollYRef.current = currentY;
+
+      // Near top of page -> always show navbar
+      if (currentY <= SCROLL_CONFIG.topOffset) {
+        accumulatedDeltaRef.current = 0;
+        setIsNavVisible(true);
+        return;
+      }
+
+      // Accumulate movement in the same direction until `frequency` is crossed
+      if (
+        (delta > 0 && accumulatedDeltaRef.current < 0) ||
+        (delta < 0 && accumulatedDeltaRef.current > 0)
+      ) {
+        accumulatedDeltaRef.current = 0;
+      }
+
+      accumulatedDeltaRef.current += delta;
+
+      if (Math.abs(accumulatedDeltaRef.current) < SCROLL_CONFIG.frequency) {
+        return;
+      }
+
+      const scrolledDown = accumulatedDeltaRef.current > 0;
+      const shouldHide = SCROLL_CONFIG.reverseDirection
+        ? !scrolledDown
+        : scrolledDown;
+
+      setIsNavVisible(!shouldHide);
+      if (shouldHide) {
+        setMobileOpen(false);
+      }
+      accumulatedDeltaRef.current = 0;
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+  // navigation end
+
+  // timeout
   useEffect(() => {
     const timer = setTimeout(() => {
       setisMounted(true);
@@ -64,7 +127,14 @@ export default function NavigationMenu({
   };
 
   return (
-    <nav className="fixed top-10 left-1/2 z-50 mx-auto flex w-full -translate-x-1/2 flex-col items-center">
+    <nav
+      className={cn(
+        "fixed top-10 left-1/2 z-50 mx-auto flex w-full -translate-x-1/2 flex-col items-center transition-all duration-700 ease-out",
+        isNavVisible
+          ? "pointer-events-auto translate-y-0 opacity-100"
+          : "pointer-events-none -translate-y-16 opacity-0",
+      )}
+    >
       {children}
       {/*_______________________ NAVBAR MAIN CONTAINER _______________________*/}
       <div
@@ -88,7 +158,7 @@ export default function NavigationMenu({
             >
               <div className="flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-full p-0.5 sm:size-16">
                 <Image
-                  src="/logo/dream-logo.png"
+                  src="/college-logo/dream-logo.png"
                   alt="Dream Educational Institution Logo"
                   width={80}
                   height={80}
@@ -104,13 +174,13 @@ export default function NavigationMenu({
                 </span>
 
                 <div className="mt-0.75 flex w-full items-center text-[8px] font-semibold tracking-widest uppercase sm:text-[9px]">
-                  <span className="inline-flex grow items-center justify-center bg-green-600/40 px-0.75 py-0.5 whitespace-nowrap text-white">
+                  <span className="inline-flex grow items-center justify-center bg-green-600/40 px-0.75 py-1 whitespace-nowrap text-white">
                     JUNIOR COLLEGE
                   </span>
-                  <span className="inline-flex grow items-center justify-center bg-rose-600/40 px-0.75 py-0.5 whitespace-nowrap text-white">
+                  <span className="inline-flex grow items-center justify-center bg-rose-600/40 px-0.75 py-1 whitespace-nowrap text-white">
                     JEE · NEET · EAPCET
                   </span>
-                  <span className="inline-flex grow items-center justify-center bg-yellow-400/50 px-0.75 py-0.5 whitespace-nowrap text-white">
+                  <span className="inline-flex grow items-center justify-center bg-yellow-400/50 px-0.75 py-1 whitespace-nowrap text-white">
                     NDA
                   </span>
                 </div>
