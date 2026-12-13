@@ -1,42 +1,42 @@
-import type { Metadata } from 'next';
+import type { Metadata } from "next";
 import {
   Inter,
   Mona_Sans,
   Martian_Mono,
   Spline_Sans_Mono,
-} from 'next/font/google';
+} from "next/font/google";
 
-import './globals.css';
-import { cn } from '@/lib/utils';
-import AppTheme from './provider/theme/AppTheme';
-import Ribbon from './provider/ribbon/Ribbon';
-import NavigationMenu from './navbar/NavigationMenu';
-import { BreakpointIndicator } from './provider/theme/BreakPointer';
+import "./globals.css";
+import { cn } from "@/lib/utils";
+import AppTheme from "./provider/theme/AppTheme";
+import Ribbon from "./provider/ribbon/Ribbon";
+import NavigationMenu from "./navbar/NavigationMenu";
+import { BreakpointIndicator } from "./provider/theme/BreakPointer";
 
 // Primary font: All application content
 const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-inter',
+  subsets: ["latin"],
+  variable: "--font-inter",
 });
 
 const monaSans = Mona_Sans({
-  subsets: ['latin'],
-  variable: '--font-mona-sans',
+  subsets: ["latin"],
+  variable: "--font-mona-sans",
 });
 
 const martianMono = Martian_Mono({
-  subsets: ['latin'],
-  variable: '--font-martian-mono',
+  subsets: ["latin"],
+  variable: "--font-martian-mono",
 });
 
 const splineSansMono = Spline_Sans_Mono({
-  subsets: ['latin'],
-  variable: '--font-spline-sans-mono',
+  subsets: ["latin"],
+  variable: "--font-spline-sans-mono",
 });
 
 export const metadata: Metadata = {
-  title: 'Dream Defence Academy',
-  description: 'Dream Defence Academy website',
+  title: "Dream Defence Academy",
+  description: "Dream Defence Academy website",
 };
 
 export default function RootLayout({
@@ -53,14 +53,15 @@ export default function RootLayout({
         monaSans.variable,
         splineSansMono.variable,
         martianMono.variable,
-        'h-full antialiased',
-      )}>
-      <body className="min-h-full flex flex-col font-sans ">
+        "h-full antialiased",
+      )}
+    >
+      <body className="flex min-h-full flex-col font-sans">
         <AppTheme>
           <Ribbon />
           <NavigationMenu />
-          <BreakpointIndicator />
           {children}
+          <BreakpointIndicator />
         </AppTheme>
       </body>
     </html>

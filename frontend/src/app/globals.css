@@ -1,4 +1,4 @@
-@import 'tailwindcss';
+@import "tailwindcss";
 
 /* Enable Tailwind's dark: utilities when .dark exists on an ancestor. */
 @custom-variant dark (&:where(.dark, .dark *));
@@ -141,13 +141,13 @@
 
   /* Navbar */
   --navbar: var(--brand-blue-900);
-  --navbar-foreground: var(--brand-zinc-50);
-  --navbar-hover: var(--brand-zinc-200);
+  --navbar-foreground: var(--brand-white);
 
   /* Navbar CTA: intentionally inverted to stand out on the blue navbar. */
-  --button: var(--brand-white);
-  --button-foreground: var(--brand-blue-900);
-  --button-hover: var(--brand-blue-50);
+  --cta: var(--brand-white);
+  --cta-foreground: var(--brand-blue-900);
+  --cta-hover: var(--brand-blue-50);
+  --cta-hover-foreground: var(--brand-blue-700);
 
   /* Primary action: page-level primary buttons. */
   --primary: var(--brand-blue-700);
@@ -221,17 +221,6 @@
 
   /* Decorative academic grid */
   --grid-line: var(--brand-blue-900);
-
-   /* Default Sans & Mono */
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-mono:
-    var(--font-spline-sans-mono), ui-monospace, SFMono-Regular, monospace;
-
-  /* Individual Usable Font Classes */
-  --font-inter: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-mona: var(--font-mona-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-martian: var(--font-martian-mono), ui-monospace, monospace;
-  --font-spline: var(--font-spline-sans-mono), ui-monospace, monospace;
 }
 
 /* ========================================================================
@@ -268,9 +257,10 @@
   --navbar-foreground: var(--brand-white);
 
   /* Navbar CTA remains inverted for a clear call to action. */
-  --button-cta: var(--brand-white);
-  --button-cta-foreground: var(--brand-blue-950);
-  --button-cta-hover: var(--brand-blue-100);
+  --cta: var(--brand-white);
+  --cta-foreground: var(--brand-blue-950);
+  --cta-hover: var(--brand-blue-100);
+  --cta-hover-foreground: var(--brand-blue-700);
 
   /* Primary action */
   --primary: var(--brand-blue-600);
@@ -398,9 +388,10 @@
   /* Navbar and its contrasting CTA */
   --color-navbar: var(--navbar);
   --color-navbar-foreground: var(--navbar-foreground);
-  --color-navbar-cta: var(--navbar-cta);
-  --color-navbar-cta-foreground: var(--navbar-cta-foreground);
-  --color-navbar-cta-hover: var(--navbar-cta-hover);
+  --color-cta: var(--cta);
+  --color-cta-foreground: var(--cta-foreground);
+  --color-cta-hover: var(--cta-hover);
+  --color-cta-hover-foreground: var(--cta-hover-foreground);
 
   /* Actions */
   --color-primary: var(--primary);
@@ -462,13 +453,10 @@
   --color-info-subtle-foreground: var(--info-subtle-foreground);
   --color-info-border: var(--info-border);
 
-  /* Default Sans & Mono */
+  /* fonts */
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono:
     var(--font-spline-sans-mono), ui-monospace, SFMono-Regular, monospace;
-
-  /* Individual Usable Font Classes */
-  --font-inter: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mona: var(--font-mona-sans), ui-sans-serif, system-ui, sans-serif;
   --font-martian: var(--font-martian-mono), ui-monospace, monospace;
   --font-spline: var(--font-spline-sans-mono), ui-monospace, monospace;
