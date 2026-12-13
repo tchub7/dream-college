@@ -57,11 +57,20 @@ export default function RootLayout({
       )}
     >
       <body className="flex min-h-full flex-col font-sans">
+        <div
+          aria-hidden="true"
+          className="bg-foreground/5 pointer-events-none fixed left-3 min-h-screen w-px"
+        />
+        <div
+          aria-hidden="true"
+          className="bg-foreground/5 pointer-events-none fixed right-3 min-h-screen w-px"
+        />
+
         <AppTheme>
           <Ribbon />
           <NavigationMenu />
           {children}
-          {/* <BreakpointIndicator /> */}
+          <BreakpointIndicator /> 
         </AppTheme>
       </body>
     </html>

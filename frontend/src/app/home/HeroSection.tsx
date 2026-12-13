@@ -15,14 +15,14 @@ export default function HeroSection(): React.JSX.Element {
     <section className="relative flex w-full justify-center">
       {/* Background Ambient Glow */}
 
-      <div className={cn("relative top-25 grid gap-10 md:grid-cols-2 md:p-10")}>
+      <div className={cn("relative top-30 grid gap-6 md:grid-cols-2 md:py-5")}>
         {/* left section */}
         <section className="z-10 mx-auto max-w-10/12">
           {/* LEFT: TEXT CONTENT & ACTIONS */}
           <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
             <div
               className={cn(
-                "mb-4 inline-flex items-center gap-2 rounded-full border px-3 py-1.5 transition-all duration-300",
+                "mb-10 inline-flex items-center gap-2 rounded-full border px-3 py-1.5 transition-all duration-300",
                 "border-border/60 bg-primary/50 ring-ring text-foreground text-xs font-semibold ring-1 sm:text-sm",
               )}
             >
@@ -109,14 +109,20 @@ export default function HeroSection(): React.JSX.Element {
         </section>
 
         {/* Right section */}
-        <section className={cn("")}>
-          <div className={cn("hidden md:flex")}>
-            <Image
-              src="/dda-images/poster-1.png"
-              alt="poster-1"
-              width={500}
-              height={10}
-            />
+        <section
+          className={cn(
+            "hidden items-center justify-center rounded-2xl p-5 md:flex",
+          )}
+        >
+          <div className={cn("rounded-sm bg-gray-200 p-2")}>
+            <div className={cn("hidden md:flex")}>
+              <Image
+                src="/dda-images/poster-1.png"
+                alt="poster-1"
+                width={500}
+                height={10}
+              />
+            </div>
           </div>
         </section>
       </div>

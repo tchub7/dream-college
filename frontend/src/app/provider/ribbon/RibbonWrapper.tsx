@@ -1,13 +1,10 @@
-'use client';
+"use client";
 
-import React from 'react';
-import { EmblaOptionsType } from 'embla-carousel';
-import AutoScroll from 'embla-carousel-auto-scroll';
-
-import { WheelGesturesPlugin } from 'embla-carousel-wheel-gestures';
-
-import { cn } from '@/lib/utils';
-import useEmblaCarousel from 'embla-carousel-react';
+import React from "react";
+import { EmblaOptionsType } from "embla-carousel";
+import AutoScroll from "embla-carousel-auto-scroll";
+import { cn } from "@/lib/utils";
+import useEmblaCarousel from "embla-carousel-react";
 
 export interface ScrollWrapperProps extends EmblaOptionsType {
   children?: React.ReactNode;
@@ -21,10 +18,10 @@ function RibbonScrollWrapper({
   scrollSpeed = 0.7,
   ...options
 }: ScrollWrapperProps) {
-  const [emblaRef, emblaApi] = useEmblaCarousel(
+  const [emblaRef] = useEmblaCarousel(
     {
       dragFree: true,
-      align: 'start',
+      align: "start",
       duration: 3000,
       loop: true,
       ...options,
@@ -32,23 +29,21 @@ function RibbonScrollWrapper({
     [
       AutoScroll({
         speed: scrollSpeed,
-        startDelay: 700, // Load ayina 500ms ki start avuthundi
-        stopOnInteraction: false, // User drag chesinappudu automatic ga handle avvadaniki
+        startDelay: 700,
+        stopOnInteraction: false,
         stopOnFocusIn: true,
         stopOnMouseEnter: true,
       }),
-      WheelGesturesPlugin(),
     ],
   );
 
   return (
-    <section className={cn('relative w-full flex-1 flex', className)}>
+    <section className={cn("relative flex w-full flex-1", className)}>
       <div
-        className={cn(
-          'cursor-grab touch-pan-y overflow-hidden active:cursor-grabbing',
-        )}
-        ref={emblaRef}>
-        <div className={cn('flex')}>{children}</div>
+        ref={emblaRef}
+        className="w-full cursor-grab touch-pan-y overflow-hidden active:cursor-grabbing"
+      >
+        <div className="flex">{children}</div>
       </div>
     </section>
   );

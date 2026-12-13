@@ -98,7 +98,7 @@ export default function OurMilestones(): React.JSX.Element {
       className={cn(
         "relative flex min-h-fit justify-center",
         "overflow-hidden px-4 py-16",
-        "text-foreground top-6 sm:top-10 md:top-20",
+        "text-foreground top-20 md:top-20",
       )}
     >
       {/* Background radial glow */}
@@ -191,7 +191,7 @@ export default function OurMilestones(): React.JSX.Element {
           </p> */}
         </div>
         {/* 3 Cards Grid Layout */}
-        <div className="-mt-5 grid w-full grid-cols-1 place-items-center gap-6 md:grid-cols-3 md:items-stretch lg:gap-8">
+        <div className="mt-2 grid w-full grid-cols-1 place-items-center gap-1 md:grid-cols-3 md:items-stretch lg:gap-1">
           {forcesData.map((force) => {
             const isActive = activeTab === force.id;
             return (
