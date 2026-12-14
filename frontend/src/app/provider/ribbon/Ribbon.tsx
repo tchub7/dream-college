@@ -1,3 +1,4 @@
+"use client";
 import * as React from "react";
 
 import { cn } from "@/lib/utils";
@@ -11,12 +12,22 @@ interface RibbonProps {
   className?: string;
 }
 export default function Ribbon({ className }: RibbonProps) {
+  const [isPressed, setIsPressed] = React.useState(false);
   return (
     <header
+      onPointerDown={() => setIsPressed(true)}
+      onPointerUp={() => setIsPressed(false)}
+      onPointerCancel={() => setIsPressed(false)}
+      onPointerLeave={() => setIsPressed(false)}
       className={cn(
-        "fixed",
-        // cyan and sky colors not from css file  from-sky-800  via-cyan-800  to-blue-800
-        "text-brand-blue-50 inset-x-0 z-100 flex h-7 items-center overflow-hidden bg-linear-to-r from-sky-800 via-blue-700 to-blue-800 text-xs",
+        "fixed inset-x-0 z-100 flex h-7 items-center overflow-hidden",
+        "bg-linear-to-r from-sky-800 via-blue-700 to-blue-800",
+        "text-brand-blue-50 text-xs",
+        "transition-all duration-300 ease-out",
+        "focus-within:brightness-90",
+        "hover:brightness-90",
+        "active:brightness-75",
+        isPressed && "brightness-150 saturate-125",
         className,
       )}
       role="region"
