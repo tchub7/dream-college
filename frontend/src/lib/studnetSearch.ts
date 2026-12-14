@@ -1,4 +1,4 @@
-import { studentDataType } from '@/utils/types';
+import { studentDataType } from "./types";
 
 /**
  * Helper function for abbreviation/fuzzy matching.
@@ -62,7 +62,7 @@ export function searchStudents(
       student.bloodGroup,
       student.mobile,
       student.family?.[0]?.occupation,
-    ].map((field) => String(field ?? '').toLowerCase());
+    ].map((field) => String(field ?? "").toLowerCase());
 
     // `.every` ensures that EVERY term typed by the user must match AT LEAST one field.
     return searchTerms.every((term) => {
