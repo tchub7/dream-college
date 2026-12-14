@@ -11,7 +11,7 @@ import Image from "next/image";
 
 import { Button } from "@/components/ui/button";
 import { authClient } from "@/auth/AuthClient";
-import ThemeToggle from "../provider/theme/ThemeToggle";
+import ThemeToggle from "./theme/ThemeToggle";
 
 interface NavLinkItem {
   name: string;

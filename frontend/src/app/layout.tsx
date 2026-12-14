@@ -10,7 +10,7 @@ import "./globals.css";
 import { cn } from "@/lib/utils";
 import AppTheme from "./provider/theme/AppTheme";
 import Ribbon from "./provider/ribbon/Ribbon";
-import NavigationMenu from "./navbar/NavigationMenu";
+import NavigationMenu from "./provider/NavigationMenu";
 import { BreakpointIndicator } from "./provider/theme/BreakPointer";
 import NavigationBar from "./navbar/NavigationBar";
 
