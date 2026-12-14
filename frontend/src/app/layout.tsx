@@ -12,6 +12,7 @@ import AppTheme from "./provider/theme/AppTheme";
 import Ribbon from "./provider/ribbon/Ribbon";
 import NavigationMenu from "./navbar/NavigationMenu";
 import { BreakpointIndicator } from "./provider/theme/BreakPointer";
+import NavigationBar from "./navbar/NavigationBar";
 
 // Primary font: All application content
 const inter = Inter({
@@ -68,9 +69,10 @@ export default function RootLayout({
 
         <AppTheme>
           <Ribbon />
-          <NavigationMenu />
+          <NavigationBar />
+          {/* <NavigationMenu /> */}
           {children}
-          <BreakpointIndicator /> 
+          <BreakpointIndicator />
         </AppTheme>
       </body>
     </html>

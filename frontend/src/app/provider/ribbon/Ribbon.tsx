@@ -23,8 +23,12 @@ export default function Ribbon({ className }: RibbonProps) {
       aria-label="Announcement Ribbon"
     >
       <div className="flex h-full w-full items-center">
-        <div className={cn("flex h-full items-center bg-zinc-50")}>
-          <BellRing size={20} className={cn("p-0.75 text-zinc-950")} />
+        <div
+          className={cn(
+            "flex h-full items-center rounded-r-2xl bg-yellow-600 p-0.5 pr-1",
+          )}
+        >
+          <BellRing size={20} className={cn("p-0.75 text-yellow-100")} />
         </div>
         <RibbonWrapper>
           {/* Duplicate set for seamless looping - hidden from screen readers */}

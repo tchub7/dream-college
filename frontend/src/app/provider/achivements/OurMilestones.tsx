@@ -66,19 +66,19 @@ const getLogo = (name: string): defencelogo | undefined =>
   );
 
 export default function OurMilestones(): React.JSX.Element {
-  // const router = useRouter();
-  // const searchParams = useSearchParams();
-  // const sectionRef = useRef<HTMLDivElement | null>(null);
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const sectionRef = useRef<HTMLDivElement | null>(null);
 
-  // const activeTab = searchParams.get("tab") ?? "army";
+  const activeTab = searchParams.get("tab") ?? "army";
 
-  // const handleTabChange = (val: string) => {
-  //   router.replace(`?tab=${val}`, { scroll: false });
-  //   sectionRef.current?.scrollIntoView({
-  //     behavior: "smooth",
-  //     block: "nearest",
-  //   });
-  // };
+  const handleTabChange = (val: string) => {
+    router.replace(`?tab=${val}`, { scroll: false });
+    sectionRef.current?.scrollIntoView({
+      behavior: "smooth",
+      block: "nearest",
+    });
+  };
 
   const triggerClass = cn(
     "group relative flex flex-col size-22  md:size-30 items-center justify-center overflow-hidden",
