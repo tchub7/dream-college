@@ -15,7 +15,7 @@ export default function HeroSection(): React.JSX.Element {
     <section className="relative flex w-full justify-center">
       {/* Background Ambient Glow */}
 
-      <div className={cn("relative top-30 grid gap-6 md:grid-cols-2 md:py-5")}>
+      <div className={cn("relative top-20 grid gap-6 md:grid-cols-2 md:py-5")}>
         {/* left section */}
         <section className="z-10 mx-auto max-w-10/12">
           {/* LEFT: TEXT CONTENT & ACTIONS */}
