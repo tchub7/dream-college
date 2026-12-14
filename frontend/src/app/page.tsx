@@ -2,6 +2,7 @@ import { cn } from "@/lib/utils";
 import HeroSection from "./home/HeroSection";
 import { Contact } from "lucide-react";
 import OurMilestones from "./provider/achivements/OurMilestones";
+import AboutPage from "./about/page";
 
 export default function Home() {
   return (
@@ -25,6 +26,7 @@ export default function Home() {
       <main className="relative z-10 container mx-auto w-full">
         <HeroSection />
         <OurMilestones />
+        <AboutPage />
       </main>
     </div>
   );

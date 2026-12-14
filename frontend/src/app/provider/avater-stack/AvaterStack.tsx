@@ -6,7 +6,7 @@ import studentsData from "../../../../data/Defence_Academy_1000_Student_Objects.
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { cn } from "@/lib/utils";
 import { ChevronsRight } from "lucide-react";
-import { studentDataType } from "@/app/utils/types";
+import { studentDataType } from "@/lib/types";
 
 // Dummy interface, adjust according to your project
 interface Student {
