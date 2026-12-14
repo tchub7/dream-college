@@ -125,7 +125,10 @@ function NavigationBar({ children }: { children?: React.ReactNode }) {
   return (
     <nav
       className={cn(
-        "relative top-10 z-100 flex h-18 w-full items-center justify-center sm:h-20",
+        "fixed top-10 left-1/2 z-50 mx-auto flex w-full -translate-x-1/2 flex-col items-center transition-all duration-700 ease-out",
+        isNavVisible
+          ? "pointer-events-auto translate-y-0 opacity-100"
+          : "pointer-events-none -translate-y-16 opacity-0",
       )}
     >
       <div className="absolute top-0 right-5 hidden items-center justify-center gap-2 xl:flex">
