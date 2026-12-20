@@ -16,24 +16,12 @@ interface MilestoneTabItem {
 }
 
 const MILESTONE_TABS: MilestoneTabItem[] = [
-  { id: "army", name: "Indian Army", searchKey: "Army" },
   { id: "navy", name: "Indian Navy", searchKey: "Navy" },
+  { id: "army", name: "Indian Army", searchKey: "Army" },
   { id: "airforce", name: "Indian Air Force", searchKey: "airforce" },
 ];
 
 const forcesData = [
-  {
-    id: "army",
-    forceName: "Indian Army",
-    logoUrl: "/logos/army-logo.png",
-    description: "Serving with courage, discipline and dedication",
-    totalStudents: "1,040+",
-    jobLink: "/auth/signup", // Example Link
-    categories: [
-      { name: "GD", count: "780+" },
-      { name: "NURSING", count: "260+" },
-    ],
-  },
   {
     id: "navy",
     forceName: "Indian Navy",
@@ -46,6 +34,19 @@ const forcesData = [
       { name: "SSR", count: "290+" },
     ],
   },
+  {
+    id: "army",
+    forceName: "Indian Army",
+    logoUrl: "/logos/army-logo.png",
+    description: "Serving with courage, discipline and dedication",
+    totalStudents: "1,040+",
+    jobLink: "/auth/signup", // Example Link
+    categories: [
+      { name: "GD", count: "780+" },
+      { name: "NURSING", count: "260+" },
+    ],
+  },
+
   {
     id: "airforce",
     forceName: "Indian Air Force",
@@ -96,9 +97,9 @@ export default function OurMilestones(): React.JSX.Element {
     <section
       ref={sectionRef}
       className={cn(
-        "relative flex min-h-fit justify-center",
-        "overflow-hidden px-4 py-16",
-        "text-foreground top-20 md:top-20",
+        "relative flex min-h-fit w-full justify-center",
+        "my-2 overflow-hidden px-4",
+        "text-foreground rounded-2xl",
       )}
     >
       {/* Background radial glow */}
@@ -174,7 +175,7 @@ export default function OurMilestones(): React.JSX.Element {
           </div>
         </Tabs>
         {/* Heading Section */}
-        <div className="mx-auto mt-2 max-w-2xl text-center lg:my-8">
+        <div className="mx-auto mt-2 max-w-2xl py-4 text-center lg:my-4">
           <h2
             className={cn(
               "text-3xl font-extrabold tracking-tight",

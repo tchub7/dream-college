@@ -1,477 +1,635 @@
 @import "tailwindcss";
 
-/* Enable Tailwind's dark: utilities when .dark exists on an ancestor. */
+/* Tailwind CSS v4: enable class-based dark mode with .dark on <html>. */
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* ========================================================================
-   DREAM DEFENCE ACADEMY (DDA)
-   COLOR DESIGN SYSTEM
-
-   Architecture:
-   1. Primitive colors  = raw palette values
-   2. Brand tokens      = DDA identity
-   3. Semantic tokens   = UI meaning and theme behavior
-   4. Component tokens  = component-specific contrast decisions
-   ======================================================================== */
-
-/* ========================================================================
-   1. PRIMITIVE COLOR PALETTES
-   Keep these values stable across light and dark themes.
+   1. BRAND PRIMITIVES
+   Source of truth: Dream Defence Academy logo, brochures and admission art.
+   Change actual brand HEX values here; semantic tokens consume these values.
    ======================================================================== */
 
 :root {
-  /* DDA BRAND BLUE */
-  --brand-blue-50: #eff6ff;
-  --brand-blue-100: #dbeafe;
-  --brand-blue-200: #bedbff;
-  --brand-blue-300: #8ec5ff;
-  --brand-blue-400: #51a2ff;
-  --brand-blue-500: #2b7fff;
-  --brand-blue-600: #155dfc;
-  --brand-blue-700: #1447e6;
-  --brand-blue-800: #193cb8;
-  --brand-blue-900: #1c398e;
-  --brand-blue-950: #162456;
+  /* Core brand */
+  --brand-navy: #172554; /* Royal Navy */
+  --brand-navy-deep: #0b1929; /* Deep Navy */
+  --brand-navy-mid: #1e3a8a; /* Supporting Royal Blue */
+  --brand-blue: #1e40af; /* Logo tab / strong blue surface */
 
-  /* NEUTRAL - ZINC */
-  --brand-zinc-50: #fafafa;
-  --brand-zinc-100: #f4f4f5;
-  --brand-zinc-200: #e4e4e7;
-  --brand-zinc-300: #d4d4d8;
-  --brand-zinc-400: #9f9fa9;
-  --brand-zinc-500: #71717b;
-  --brand-zinc-600: #52525c;
-  --brand-zinc-700: #3f3f47;
-  --brand-zinc-800: #27272a;
-  --brand-zinc-900: #18181b;
-  --brand-zinc-950: #09090b;
+  --brand-red: #d62839; /* Dream logo / admissions red */
+  --brand-red-hover: #b91c2c;
+  --brand-red-deep: #991b1b;
 
-  /* SUCCESS - GREEN */
-  --status-green-50: #f0fdf4;
-  --status-green-100: #dcfce7;
-  --status-green-200: #bbf7d0;
-  --status-green-300: #86efac;
-  --status-green-400: #4ade80;
-  --status-green-500: #22c55e;
-  --status-green-600: #16a34a;
-  --status-green-700: #15803d;
-  --status-green-800: #166534;
-  --status-green-900: #14532d;
-  --status-green-950: #052e16;
+  --brand-gold: #f4b82a; /* Premium gold */
+  --brand-gold-hover: #e5a916;
+  --brand-gold-soft: #fff7d6;
 
-  /* WARNING - YELLOW / AMBER */
-  --status-yellow-50: #fffbeb;
-  --status-yellow-100: #fef3c7;
-  --status-yellow-200: #fde68a;
-  --status-yellow-300: #fcd34d;
-  --status-yellow-400: #fbbf24;
-  --status-yellow-500: #f59e0b;
-  --status-yellow-600: #d97706;
-  --status-yellow-700: #b45309;
-  --status-yellow-800: #92400e;
-  --status-yellow-900: #78350f;
-  --status-yellow-950: #451a03;
+  --brand-sky: #38bdf8; /* Supporting highlight, not dominant */
 
-  /* DANGER - RED */
-  --status-red-50: #fef2f2;
-  --status-red-100: #fee2e2;
-  --status-red-200: #fecaca;
-  --status-red-300: #fca5a5;
-  --status-red-400: #f87171;
-  --status-red-500: #ef4444;
-  --status-red-600: #dc2626;
-  --status-red-700: #b91c1c;
-  --status-red-800: #991b1b;
-  --status-red-900: #7f1d1d;
-  --status-red-950: #450a0a;
+  /* Neutrals */
+  --white: #ffffff;
+  --zinc-50: #fafafa;
+  --zinc-100: #f4f4f5;
+  --zinc-200: #e4e4e7;
+  --zinc-300: #d4d4d8;
+  --zinc-400: #a1a1aa;
+  --zinc-500: #71717a;
+  --zinc-600: #52525b;
+  --zinc-700: #3f3f46;
+  --zinc-800: #27272a;
+  --zinc-900: #18181b;
+  --zinc-950: #09090b;
 
-  /* INFORMATION - BLUE */
-  --status-info-50: #eff6ff;
-  --status-info-100: #dbeafe;
-  --status-info-200: #bfdbfe;
-  --status-info-300: #93c5fd;
-  --status-info-400: #60a5fa;
-  --status-info-500: #3b82f6;
-  --status-info-600: #2563eb;
-  --status-info-700: #1d4ed8;
-  --status-info-800: #1e40af;
-  --status-info-900: #1e3a8a;
-  --status-info-950: #172554;
-
-  /* ABSOLUTE NEUTRALS */
-  --brand-white: #ffffff;
-  --brand-black: #0f0f0f;
-
-  /* DDA BRAND ROLES
-     These identify the brand palette; they are not UI surface tokens. */
-  --brand-primary: var(--brand-blue-700);
-  --brand-secondary: var(--brand-zinc-50);
-  --brand-accent: var(--brand-blue-200);
-  --brand-tertiary: var(--brand-blue-950);
+  /* Functional colours */
+  --green-700: #15803d;
+  --green-600: #16a34a;
+  --green-100: #dcfce7;
+  --amber-700: #b45309;
+  --amber-500: #f59e0b;
+  --amber-100: #fef3c7;
+  --info-blue: #0369a1;
+  --info-blue-soft: #e0f2fe;
+  --danger-red: #b91c1c;
+  --danger-red-soft: #fee2e2;
 }
 
 /* ========================================================================
    2. LIGHT THEME
-   Default theme. Use semantic tokens in components, not raw hex values.
+   Neutral surfaces dominate; navy establishes trust; red and gold are accents.
    ======================================================================== */
 
 :root {
   color-scheme: light;
 
-  /* Page */
-  --background: var(--brand-white);
-  --foreground: var(--brand-zinc-950);
+  /* Page and content surfaces */
+  --background: #ffffff;
+  --foreground: var(--brand-navy);
 
-  /* Surfaces */
-  --surface: var(--brand-zinc-50);
-  --surface-foreground: var(--brand-zinc-900);
-  --surface-secondary: var(--brand-zinc-100);
-  --surface-secondary-foreground: var(--brand-zinc-900);
+  --surface: #ffffff;
+  --surface-foreground: var(--brand-navy);
+  --surface-subtle: #f8fafc;
+  --surface-raised: #ffffff;
 
-  /* Cards */
-  --card: var(--brand-white);
-  --card-foreground: var(--brand-zinc-950);
-  --card-2: var(--brand-blue-50);
-  --card-2-foreground: var(--brand-blue-900);
+  --card: #ffffff;
+  --card-foreground: var(--brand-navy);
+  --popover: #ffffff;
+  --popover-foreground: var(--brand-navy);
 
-  /* Popovers and dialogs */
-  --popover: var(--brand-white);
-  --popover-foreground: var(--brand-zinc-950);
-  --overlay: rgb(9 9 11 / 48%);
+  --border: #e4e4e7;
+  --input: #d4d4d8;
+  --ring: #1d4ed8;
 
-  /* Navbar */
-  --navbar: var(--brand-blue-900);
-  --navbar-foreground: var(--brand-white);
+  --muted: #f4f4f5;
+  --muted-foreground: #52525b;
 
-  /* Navbar CTA: intentionally inverted to stand out on the blue navbar. */
-  --cta: var(--brand-white);
-  --cta-foreground: var(--brand-blue-900);
-  --cta-hover: var(--brand-blue-50);
-  --cta-hover-foreground: var(--brand-blue-700);
+  /* Primary = Royal Navy: main identity, navigation and standard actions */
+  --primary: var(--brand-navy);
+  --primary-foreground: #ffffff;
+  --primary-hover: #1e3a8a;
+  --primary-border: #1e40af;
+  --primary-soft: #eff6ff;
+  --primary-soft-foreground: #172554;
 
-  /* Primary action: page-level primary buttons. */
-  --primary: var(--brand-blue-700);
-  --primary-foreground: var(--brand-white);
-  --primary-hover: var(--brand-blue-800);
-  --primary-active: var(--brand-blue-900);
+  /* Secondary = Dream Red: important actions and brand emphasis */
+  --secondary: var(--brand-red);
+  --secondary-foreground: #ffffff;
+  --secondary-hover: var(--brand-red-hover);
+  --secondary-border: #b91c2c;
+  --secondary-soft: #fef2f2;
+  --secondary-soft-foreground: #991b1b;
 
-  /* Secondary action */
-  --secondary: var(--brand-zinc-100);
-  --secondary-foreground: var(--brand-zinc-900);
-  --secondary-hover: var(--brand-zinc-200);
-  --secondary-border: var(--brand-zinc-200);
+  /* Accent = Gold: highlights, achievements and supporting CTAs */
+  --accent: var(--brand-gold);
+  --accent-foreground: var(--brand-navy);
+  --accent-hover: var(--brand-gold-hover);
+  --accent-border: #d49b12;
+  --accent-soft: var(--brand-gold-soft);
+  --accent-soft-foreground: #713f12;
 
-  /* Accent / selected surfaces */
-  --accent: var(--brand-blue-50);
-  --accent-foreground: var(--brand-blue-900);
-  --accent-border: var(--brand-blue-200);
+  /* Dedicated hero actions: Royal Blue CTA */
+  --cta-enroll: #1d4ed8;
+  --cta-enroll-foreground: #ffffff;
+  --cta-enroll-hover: #1e40af;
 
-  /* Muted content */
-  --muted: var(--brand-zinc-100);
-  --muted-foreground: var(--brand-zinc-600);
+  --cta-courses: var(--brand-gold);
+  --cta-courses-foreground: var(--brand-navy);
+  --cta-courses-hover: var(--brand-gold-hover);
 
-  /* Links */
-  --link: var(--brand-blue-700);
-  --link-hover: var(--brand-blue-900);
+  /* Status colours */
+  --success: #15803d;
+  --success-foreground: #ffffff;
+  --success-hover: #166534;
+  --success-soft: #f0fdf4;
+  --success-soft-foreground: #166534;
+  --success-border: #bbf7d0;
 
-  /* Form controls and focus */
-  --border: var(--brand-zinc-200);
-  --input: var(--brand-zinc-300);
-  --ring: var(--brand-blue-600);
-  --placeholder: var(--brand-zinc-500);
-  --disabled: var(--brand-zinc-100);
-  --disabled-foreground: var(--brand-zinc-500);
+  --warning: #b45309;
+  --warning-foreground: #ffffff;
+  --warning-hover: #92400e;
+  --warning-soft: #fffbeb;
+  --warning-soft-foreground: #92400e;
+  --warning-border: #fde68a;
 
-  /* Selection */
-  --selection: var(--brand-blue-100);
-  --selection-foreground: var(--brand-blue-950);
+  --info: #0369a1;
+  --info-foreground: #ffffff;
+  --info-hover: #075985;
+  --info-soft: #f0f9ff;
+  --info-soft-foreground: #075985;
+  --info-border: #bae6fd;
 
-  /* Tables */
-  --table-header: var(--brand-zinc-50);
-  --table-header-foreground: var(--brand-zinc-700);
-  --table-row-hover: var(--brand-blue-50);
+  --destructive: #b91c1c;
+  --destructive-foreground: #ffffff;
+  --destructive-hover: #991b1b;
+  --destructive-soft: #fef2f2;
+  --destructive-soft-foreground: #991b1b;
+  --destructive-border: #fecaca;
 
-  /* Success: solid and subtle variants */
-  --success: var(--status-green-700);
-  --success-foreground: var(--brand-white);
-  --success-subtle: var(--status-green-50);
-  --success-subtle-foreground: var(--status-green-800);
-  --success-border: var(--status-green-200);
+  /* Navbar: Blue 900 + Gold combination */
+  --nav-surface: #1e3a8a; /* Blue 900: main navbar */
+  --nav-surface-foreground: #ffffff;
+  --nav-bar: #172554; /* Blue 950: supporting/bottom bar */
+  --nav-bar-foreground: #ffffff;
+  --nav-logo-tab: #1e40af; /* Blue 800: center logo tab */
+  --nav-logo-surface: #1e40af; /* Alias used by concave logo curves */
+  --nav-foreground: #ffffff; /* Regular navigation links */
+  --nav-muted-foreground: #dbeafe;
+  --nav-active: #f4b82a; /* Gold: active navigation */
+  --nav-active-foreground: #172554;
+  --nav-hover: #1e40af; /* Blue 800: hover surface */
+  --nav-hover-foreground: #ffffff;
+  --nav-link-hover: #1e40af; /* Alias used by NavigationBar */
+  --nav-cta: #f4b82a; /* Gold: Login button */
+  --nav-cta-foreground: #172554;
+  --nav-cta-hover: #e5a916;
+  --nav-subbar: #172554; /* Blue 950: bottom identity strip */
+  --nav-border: #3b82f6;
 
-  /* Warning: solid and subtle variants */
-  --warning: var(--status-yellow-800);
-  --warning-foreground: var(--brand-white);
-  --warning-subtle: var(--status-yellow-50);
-  --warning-subtle-foreground: var(--status-yellow-900);
-  --warning-border: var(--status-yellow-200);
+  /* Hero section */
+  --hero-title: var(--brand-navy);
+  --hero-description: #52525b;
+  --hero-highlight: var(--brand-red);
+  --hero-badge: var(--brand-navy);
+  --hero-badge-foreground: #ffffff;
+  --hero-badge-border: var(--brand-gold);
+  --hero-grid: var(--brand-navy);
 
-  /* Danger: solid and subtle variants */
-  --danger: var(--status-red-700);
-  --danger-foreground: var(--brand-white);
-  --danger-subtle: var(--status-red-50);
-  --danger-subtle-foreground: var(--status-red-800);
-  --danger-border: var(--status-red-200);
+  /* Admissions / promotional blocks */
+  --admissions: var(--brand-red);
+  --admissions-foreground: #ffffff;
+  --achievement: var(--brand-navy);
+  --achievement-foreground: #ffffff;
+  --achievement-highlight: var(--brand-gold);
 
-  /* Information: solid and subtle variants */
-  --info: var(--status-info-700);
-  --info-foreground: var(--brand-white);
-  --info-subtle: var(--status-info-50);
-  --info-subtle-foreground: var(--status-info-800);
-  --info-border: var(--status-info-200);
+  /* Footer */
+  --footer: var(--brand-navy-deep);
+  --footer-foreground: #ffffff;
+  --footer-muted-foreground: #cbd5e1;
+  --footer-accent: var(--brand-gold);
 
-  /* Decorative academic grid */
-  --grid-line: var(--brand-blue-900);
+  /* Decorative grid */
+  --grid-line: var(--brand-navy);
+
+  /* Defence category tags */
+  --army: #166534;
+  --army-foreground: #ffffff;
+  --army-soft: #f0fdf4;
+  --army-soft-foreground: #166534;
+  --army-border: #bbf7d0;
+
+  --navy-wing: #075985;
+  --navy-wing-foreground: #ffffff;
+  --navy-wing-soft: #f0f9ff;
+  --navy-wing-soft-foreground: #075985;
+  --navy-wing-border: #bae6fd;
+
+  --airforce: #1d4ed8;
+  --airforce-foreground: #ffffff;
+  --airforce-soft: #eff6ff;
+  --airforce-soft-foreground: #1e40af;
+  --airforce-border: #bfdbfe;
+
+  --nda: var(--brand-red);
+  --nda-foreground: #ffffff;
+  --nda-soft: #fef2f2;
+  --nda-soft-foreground: #991b1b;
+  --nda-border: #fecaca;
+
+  /* Academic programme tags */
+  --intermediate: #0f766e;
+  --intermediate-foreground: #ffffff;
+  --intermediate-soft: #f0fdfa;
+  --intermediate-soft-foreground: #115e59;
+  --intermediate-border: #99f6e4;
+
+  --degree: #4338ca;
+  --degree-foreground: #ffffff;
+  --degree-soft: #eef2ff;
+  --degree-soft-foreground: #3730a3;
+  --degree-border: #c7d2fe;
+
+  /* Competitive exam tags */
+  --neet: #be123c;
+  --neet-foreground: #ffffff;
+  --neet-soft: #fff1f2;
+  --neet-soft-foreground: #9f1239;
+  --neet-border: #fecdd3;
+
+  --iit: #6d28d9;
+  --iit-foreground: #ffffff;
+  --iit-soft: #f5f3ff;
+  --iit-soft-foreground: #5b21b6;
+  --iit-border: #ddd6fe;
 }
 
 /* ========================================================================
    3. DARK THEME
-   Brand primitives remain the same; semantic roles adapt for dark UI.
+   Keep brand recognition, but brighten foreground/action colours for contrast.
    ======================================================================== */
 
 .dark {
   color-scheme: dark;
 
-  /* Page */
-  --background: var(--brand-zinc-950);
-  --foreground: var(--brand-zinc-50);
+  /* Page and content surfaces */
+  --background: #09090b;
+  --foreground: #fafafa;
 
-  /* Surfaces */
-  --surface: var(--brand-zinc-900);
-  --surface-foreground: var(--brand-zinc-50);
-  --surface-secondary: var(--brand-zinc-800);
-  --surface-secondary-foreground: var(--brand-zinc-50);
+  --surface: #111827;
+  --surface-foreground: #fafafa;
+  --surface-subtle: #181f2d;
+  --surface-raised: #172554;
 
-  /* Cards */
-  --card: var(--brand-zinc-900);
-  --card-foreground: var(--brand-zinc-50);
-  --card-2: var(--brand-blue-950);
-  --card-2-foreground: var(--brand-blue-100);
+  --card: #111827;
+  --card-foreground: #fafafa;
+  --popover: #172033;
+  --popover-foreground: #fafafa;
 
-  /* Popovers and dialogs */
-  --popover: var(--brand-zinc-900);
-  --popover-foreground: var(--brand-zinc-50);
-  --overlay: rgb(0 0 0 / 68%);
+  --border: #334155;
+  --input: #475569;
+  --ring: #60a5fa;
 
-  /* Navbar */
-  --navbar: var(--brand-blue-950);
-  --navbar-foreground: var(--brand-white);
+  --muted: #1f2937;
+  --muted-foreground: #cbd5e1;
 
-  /* Navbar CTA remains inverted for a clear call to action. */
-  --cta: var(--brand-white);
-  --cta-foreground: var(--brand-blue-950);
-  --cta-hover: var(--brand-blue-100);
-  --cta-hover-foreground: var(--brand-blue-700);
+  /* Primary = bright blue for dark surfaces */
+  --primary: #60a5fa;
+  --primary-foreground: #0b1929;
+  --primary-hover: #93c5fd;
+  --primary-border: #3b82f6;
+  --primary-soft: #172554;
+  --primary-soft-foreground: #dbeafe;
 
-  /* Primary action */
-  --primary: var(--brand-blue-600);
-  --primary-foreground: var(--brand-white);
-  --primary-hover: var(--brand-blue-500);
-  --primary-active: var(--brand-blue-700);
+  /* Secondary = brighter Dream Red */
+  --secondary: #f87171;
+  --secondary-foreground: #450a0a;
+  --secondary-hover: #fca5a5;
+  --secondary-border: #b91c1c;
+  --secondary-soft: #450a0a;
+  --secondary-soft-foreground: #fecaca;
 
-  /* Secondary action */
-  --secondary: var(--brand-zinc-800);
-  --secondary-foreground: var(--brand-zinc-50);
-  --secondary-hover: var(--brand-zinc-700);
-  --secondary-border: var(--brand-zinc-700);
+  /* Accent = Gold */
+  --accent: #f7c94c;
+  --accent-foreground: #172554;
+  --accent-hover: #facc15;
+  --accent-border: #b8952d;
+  --accent-soft: #422006;
+  --accent-soft-foreground: #fde68a;
 
-  /* Accent / selected surfaces */
-  --accent: var(--brand-blue-950);
-  --accent-foreground: var(--brand-blue-100);
-  --accent-border: var(--brand-blue-800);
+  /* Dedicated hero actions: accessible blue CTA on dark surfaces */
+  --cta-enroll: #60a5fa;
+  --cta-enroll-foreground: #0b1929;
+  --cta-enroll-hover: #93c5fd;
 
-  /* Muted content */
-  --muted: var(--brand-zinc-800);
-  --muted-foreground: var(--brand-zinc-400);
+  --cta-courses: #f7c94c;
+  --cta-courses-foreground: #172554;
+  --cta-courses-hover: #facc15;
 
-  /* Links */
-  --link: var(--brand-blue-300);
-  --link-hover: var(--brand-blue-200);
+  /* Status colours */
+  --success: #4ade80;
+  --success-foreground: #052e16;
+  --success-hover: #86efac;
+  --success-soft: #052e16;
+  --success-soft-foreground: #bbf7d0;
+  --success-border: #166534;
 
-  /* Form controls and focus */
-  --border: var(--brand-zinc-800);
-  --input: var(--brand-zinc-700);
-  --ring: var(--brand-blue-400);
-  --placeholder: var(--brand-zinc-400);
-  --disabled: var(--brand-zinc-800);
-  --disabled-foreground: var(--brand-zinc-500);
+  --warning: #fbbf24;
+  --warning-foreground: #422006;
+  --warning-hover: #fcd34d;
+  --warning-soft: #451a03;
+  --warning-soft-foreground: #fde68a;
+  --warning-border: #92400e;
 
-  /* Selection */
-  --selection: var(--brand-blue-900);
-  --selection-foreground: var(--brand-white);
+  --info: #38bdf8;
+  --info-foreground: #082f49;
+  --info-hover: #7dd3fc;
+  --info-soft: #082f49;
+  --info-soft-foreground: #bae6fd;
+  --info-border: #075985;
 
-  /* Tables */
-  --table-header: var(--brand-zinc-900);
-  --table-header-foreground: var(--brand-zinc-300);
-  --table-row-hover: var(--brand-blue-950);
+  --destructive: #f87171;
+  --destructive-foreground: #450a0a;
+  --destructive-hover: #fca5a5;
+  --destructive-soft: #450a0a;
+  --destructive-soft-foreground: #fecaca;
+  --destructive-border: #991b1b;
 
-  /* Success */
-  --success: var(--status-green-300);
-  --success-foreground: var(--status-green-950);
-  --success-subtle: var(--status-green-950);
-  --success-subtle-foreground: var(--status-green-200);
-  --success-border: var(--status-green-800);
+  /* Navbar: same Blue 900 + Gold brand combination in dark mode */
+  --nav-surface: #1e3a8a; /* Blue 900: main navbar */
+  --nav-surface-foreground: #ffffff;
+  --nav-bar: #172554; /* Blue 950: supporting/bottom bar */
+  --nav-bar-foreground: #ffffff;
+  --nav-logo-tab: #1e40af; /* Blue 800: center logo tab */
+  --nav-logo-surface: #1e40af;
+  --nav-foreground: #ffffff;
+  --nav-muted-foreground: #dbeafe;
+  --nav-active: #f4b82a; /* Gold: active navigation */
+  --nav-active-foreground: #172554;
+  --nav-hover: #1e40af;
+  --nav-hover-foreground: #ffffff;
+  --nav-link-hover: #1e40af;
+  --nav-cta: #f4b82a; /* Gold: Login button */
+  --nav-cta-foreground: #172554;
+  --nav-cta-hover: #e5a916;
+  --nav-subbar: #172554;
+  --nav-border: #3b82f6;
 
-  /* Warning */
-  --warning: var(--status-yellow-200);
-  --warning-foreground: var(--status-yellow-950);
-  --warning-subtle: var(--status-yellow-950);
-  --warning-subtle-foreground: var(--status-yellow-200);
-  --warning-border: var(--status-yellow-800);
+  /* Hero section */
+  --hero-title: #f8fafc;
+  --hero-description: #cbd5e1;
+  --hero-highlight: #f87171;
+  --hero-badge: #172554;
+  --hero-badge-foreground: #ffffff;
+  --hero-badge-border: #f7c94c;
+  --hero-grid: #60a5fa;
 
-  /* Danger */
-  --danger: var(--status-red-300);
-  --danger-foreground: var(--status-red-950);
-  --danger-subtle: var(--status-red-950);
-  --danger-subtle-foreground: var(--status-red-200);
-  --danger-border: var(--status-red-800);
+  /* Admissions / promotional blocks */
+  --admissions: #b91c2c;
+  --admissions-foreground: #ffffff;
+  --achievement: #172554;
+  --achievement-foreground: #ffffff;
+  --achievement-highlight: #f7c94c;
 
-  /* Information */
-  --info: var(--status-info-300);
-  --info-foreground: var(--status-info-950);
-  --info-subtle: var(--status-info-950);
-  --info-subtle-foreground: var(--status-info-200);
-  --info-border: var(--status-info-800);
+  /* Footer */
+  --footer: #070f20;
+  --footer-foreground: #f8fafc;
+  --footer-muted-foreground: #cbd5e1;
+  --footer-accent: #f7c94c;
 
-  /* Decorative academic grid */
-  --grid-line: var(--brand-white);
+  /* Decorative grid */
+  --grid-line: #60a5fa;
+
+  /* Defence category tags */
+  --army: #4ade80;
+  --army-foreground: #052e16;
+  --army-soft: #052e16;
+  --army-soft-foreground: #bbf7d0;
+  --army-border: #166534;
+
+  --navy-wing: #38bdf8;
+  --navy-wing-foreground: #082f49;
+  --navy-wing-soft: #082f49;
+  --navy-wing-soft-foreground: #bae6fd;
+  --navy-wing-border: #075985;
+
+  --airforce: #60a5fa;
+  --airforce-foreground: #172554;
+  --airforce-soft: #172554;
+  --airforce-soft-foreground: #bfdbfe;
+  --airforce-border: #1e40af;
+
+  --nda: #f87171;
+  --nda-foreground: #450a0a;
+  --nda-soft: #450a0a;
+  --nda-soft-foreground: #fecaca;
+  --nda-border: #991b1b;
+
+  /* Academic programme tags */
+  --intermediate: #2dd4bf;
+  --intermediate-foreground: #042f2e;
+  --intermediate-soft: #042f2e;
+  --intermediate-soft-foreground: #99f6e4;
+  --intermediate-border: #115e59;
+
+  --degree: #a5b4fc;
+  --degree-foreground: #1e1b4b;
+  --degree-soft: #1e1b4b;
+  --degree-soft-foreground: #c7d2fe;
+  --degree-border: #4338ca;
+
+  /* Competitive exam tags */
+  --neet: #fb7185;
+  --neet-foreground: #4c0519;
+  --neet-soft: #4c0519;
+  --neet-soft-foreground: #fecdd3;
+  --neet-border: #9f1239;
+
+  --iit: #c4b5fd;
+  --iit-foreground: #2e1065;
+  --iit-soft: #2e1065;
+  --iit-soft-foreground: #ddd6fe;
+  --iit-border: #6d28d9;
 }
 
 /* ========================================================================
-   4. TAILWIND CSS V4 THEME MAPPING
-   Generates utilities such as bg-primary, text-card-foreground,
-   bg-success-subtle, border-danger-border, and bg-brand-blue-700.
+   4. TAILWIND CSS v4 THEME MAPPING
+   Enables utilities such as bg-primary, text-primary-foreground,
+   bg-nav-surface, bg-cta-enroll and bg-army-soft.
    ======================================================================== */
 
 @theme inline {
-  /* Brand blue utilities */
-  --color-brand-blue-50: var(--brand-blue-50);
-  --color-brand-blue-100: var(--brand-blue-100);
-  --color-brand-blue-200: var(--brand-blue-200);
-  --color-brand-blue-300: var(--brand-blue-300);
-  --color-brand-blue-400: var(--brand-blue-400);
-  --color-brand-blue-500: var(--brand-blue-500);
-  --color-brand-blue-600: var(--brand-blue-600);
-  --color-brand-blue-700: var(--brand-blue-700);
-  --color-brand-blue-800: var(--brand-blue-800);
-  --color-brand-blue-900: var(--brand-blue-900);
-  --color-brand-blue-950: var(--brand-blue-950);
+  /* Brand palette */
+  --color-brand-navy: var(--brand-navy);
+  --color-brand-navy-deep: var(--brand-navy-deep);
+  --color-brand-navy-mid: var(--brand-navy-mid);
+  --color-brand-blue: var(--brand-blue);
+  --color-brand-red: var(--brand-red);
+  --color-brand-red-hover: var(--brand-red-hover);
+  --color-brand-gold: var(--brand-gold);
+  --color-brand-gold-hover: var(--brand-gold-hover);
+  --color-brand-gold-soft: var(--brand-gold-soft);
+  --color-brand-sky: var(--brand-sky);
 
-  /* Brand zinc utilities */
-  --color-brand-zinc-50: var(--brand-zinc-50);
-  --color-brand-zinc-100: var(--brand-zinc-100);
-  --color-brand-zinc-200: var(--brand-zinc-200);
-  --color-brand-zinc-300: var(--brand-zinc-300);
-  --color-brand-zinc-400: var(--brand-zinc-400);
-  --color-brand-zinc-500: var(--brand-zinc-500);
-  --color-brand-zinc-600: var(--brand-zinc-600);
-  --color-brand-zinc-700: var(--brand-zinc-700);
-  --color-brand-zinc-800: var(--brand-zinc-800);
-  --color-brand-zinc-900: var(--brand-zinc-900);
-  --color-brand-zinc-950: var(--brand-zinc-950);
-
-  /* Page and surfaces */
+  /* Base surfaces */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-surface: var(--surface);
   --color-surface-foreground: var(--surface-foreground);
-  --color-surface-secondary: var(--surface-secondary);
-  --color-surface-secondary-foreground: var(--surface-secondary-foreground);
-
-  /* Cards and overlays */
+  --color-surface-subtle: var(--surface-subtle);
+  --color-surface-raised: var(--surface-raised);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
-  --color-card-2: var(--card-2);
-  --color-card-2-foreground: var(--card-2-foreground);
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
 
-  /* Navbar and its contrasting CTA */
-  --color-navbar: var(--navbar);
-  --color-navbar-foreground: var(--navbar-foreground);
-  --color-cta: var(--cta);
-  --color-cta-foreground: var(--cta-foreground);
-  --color-cta-hover: var(--cta-hover);
-  --color-cta-hover-foreground: var(--cta-hover-foreground);
-
-  /* Actions */
+  /* Primary */
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary-hover: var(--primary-hover);
-  --color-primary-active: var(--primary-active);
+  --color-primary-border: var(--primary-border);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-soft-foreground: var(--primary-soft-foreground);
+
+  /* Secondary */
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-secondary-hover: var(--secondary-hover);
   --color-secondary-border: var(--secondary-border);
+  --color-secondary-soft: var(--secondary-soft);
+  --color-secondary-soft-foreground: var(--secondary-soft-foreground);
+
+  /* Accent */
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
+  --color-accent-hover: var(--accent-hover);
   --color-accent-border: var(--accent-border);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-soft-foreground: var(--accent-soft-foreground);
 
-  /* Text, links, borders and controls */
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-link: var(--link);
-  --color-link-hover: var(--link-hover);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-  --color-placeholder: var(--placeholder);
-  --color-disabled: var(--disabled);
-  --color-disabled-foreground: var(--disabled-foreground);
-  --color-selection: var(--selection);
-  --color-selection-foreground: var(--selection-foreground);
+  /* CTA */
+  --color-cta-enroll: var(--cta-enroll);
+  --color-cta-enroll-foreground: var(--cta-enroll-foreground);
+  --color-cta-enroll-hover: var(--cta-enroll-hover);
+  --color-cta-courses: var(--cta-courses);
+  --color-cta-courses-foreground: var(--cta-courses-foreground);
+  --color-cta-courses-hover: var(--cta-courses-hover);
 
-  /* Tables */
-  --color-table-header: var(--table-header);
-  --color-table-header-foreground: var(--table-header-foreground);
-  --color-table-row-hover: var(--table-row-hover);
-
-  /* Success */
+  /* Status */
   --color-success: var(--success);
   --color-success-foreground: var(--success-foreground);
-  --color-success-subtle: var(--success-subtle);
-  --color-success-subtle-foreground: var(--success-subtle-foreground);
+  --color-success-hover: var(--success-hover);
+  --color-success-soft: var(--success-soft);
+  --color-success-soft-foreground: var(--success-soft-foreground);
   --color-success-border: var(--success-border);
 
-  /* Warning */
   --color-warning: var(--warning);
   --color-warning-foreground: var(--warning-foreground);
-  --color-warning-subtle: var(--warning-subtle);
-  --color-warning-subtle-foreground: var(--warning-subtle-foreground);
+  --color-warning-hover: var(--warning-hover);
+  --color-warning-soft: var(--warning-soft);
+  --color-warning-soft-foreground: var(--warning-soft-foreground);
   --color-warning-border: var(--warning-border);
 
-  /* Danger */
-  --color-danger: var(--danger);
-  --color-danger-foreground: var(--danger-foreground);
-  --color-danger-subtle: var(--danger-subtle);
-  --color-danger-subtle-foreground: var(--danger-subtle-foreground);
-  --color-danger-border: var(--danger-border);
-
-  /* Information */
   --color-info: var(--info);
   --color-info-foreground: var(--info-foreground);
-  --color-info-subtle: var(--info-subtle);
-  --color-info-subtle-foreground: var(--info-subtle-foreground);
+  --color-info-hover: var(--info-hover);
+  --color-info-soft: var(--info-soft);
+  --color-info-soft-foreground: var(--info-soft-foreground);
   --color-info-border: var(--info-border);
 
-  /* fonts */
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-destructive-hover: var(--destructive-hover);
+  --color-destructive-soft: var(--destructive-soft);
+  --color-destructive-soft-foreground: var(--destructive-soft-foreground);
+  --color-destructive-border: var(--destructive-border);
+
+  /* Navbar */
+  --color-nav-surface: var(--nav-surface);
+  --color-nav-surface-foreground: var(--nav-surface-foreground);
+  --color-nav-bar: var(--nav-bar);
+  --color-nav-bar-foreground: var(--nav-bar-foreground);
+  --color-nav-logo-tab: var(--nav-logo-tab);
+  --color-nav-logo-surface: var(--nav-logo-surface);
+  --color-nav-foreground: var(--nav-foreground);
+  --color-nav-muted-foreground: var(--nav-muted-foreground);
+  --color-nav-active: var(--nav-active);
+  --color-nav-active-foreground: var(--nav-active-foreground);
+  --color-nav-hover: var(--nav-hover);
+  --color-nav-hover-foreground: var(--nav-hover-foreground);
+  --color-nav-link-hover: var(--nav-link-hover);
+  --color-nav-cta: var(--nav-cta);
+  --color-nav-cta-foreground: var(--nav-cta-foreground);
+  --color-nav-cta-hover: var(--nav-cta-hover);
+  --color-nav-subbar: var(--nav-subbar);
+  --color-nav-border: var(--nav-border);
+
+  /* Hero, admissions, achievements and footer */
+  --color-hero-title: var(--hero-title);
+  --color-hero-description: var(--hero-description);
+  --color-hero-highlight: var(--hero-highlight);
+  --color-hero-badge: var(--hero-badge);
+  --color-hero-badge-foreground: var(--hero-badge-foreground);
+  --color-hero-badge-border: var(--hero-badge-border);
+  --color-hero-grid: var(--hero-grid);
+
+  --color-admissions: var(--admissions);
+  --color-admissions-foreground: var(--admissions-foreground);
+  --color-achievement: var(--achievement);
+  --color-achievement-foreground: var(--achievement-foreground);
+  --color-achievement-highlight: var(--achievement-highlight);
+
+  --color-footer: var(--footer);
+  --color-footer-foreground: var(--footer-foreground);
+  --color-footer-muted-foreground: var(--footer-muted-foreground);
+  --color-footer-accent: var(--footer-accent);
+
+  /* Defence categories */
+  --color-army: var(--army);
+  --color-army-foreground: var(--army-foreground);
+  --color-army-soft: var(--army-soft);
+  --color-army-soft-foreground: var(--army-soft-foreground);
+  --color-army-border: var(--army-border);
+
+  --color-navy-wing: var(--navy-wing);
+  --color-navy-wing-foreground: var(--navy-wing-foreground);
+  --color-navy-wing-soft: var(--navy-wing-soft);
+  --color-navy-wing-soft-foreground: var(--navy-wing-soft-foreground);
+  --color-navy-wing-border: var(--navy-wing-border);
+
+  --color-airforce: var(--airforce);
+  --color-airforce-foreground: var(--airforce-foreground);
+  --color-airforce-soft: var(--airforce-soft);
+  --color-airforce-soft-foreground: var(--airforce-soft-foreground);
+  --color-airforce-border: var(--airforce-border);
+
+  --color-nda: var(--nda);
+  --color-nda-foreground: var(--nda-foreground);
+  --color-nda-soft: var(--nda-soft);
+  --color-nda-soft-foreground: var(--nda-soft-foreground);
+  --color-nda-border: var(--nda-border);
+
+  /* Academic categories */
+  --color-intermediate: var(--intermediate);
+  --color-intermediate-foreground: var(--intermediate-foreground);
+  --color-intermediate-soft: var(--intermediate-soft);
+  --color-intermediate-soft-foreground: var(--intermediate-soft-foreground);
+  --color-intermediate-border: var(--intermediate-border);
+
+  --color-degree: var(--degree);
+  --color-degree-foreground: var(--degree-foreground);
+  --color-degree-soft: var(--degree-soft);
+  --color-degree-soft-foreground: var(--degree-soft-foreground);
+  --color-degree-border: var(--degree-border);
+
+  /* Competitive exams */
+  --color-neet: var(--neet);
+  --color-neet-foreground: var(--neet-foreground);
+  --color-neet-soft: var(--neet-soft);
+  --color-neet-soft-foreground: var(--neet-soft-foreground);
+  --color-neet-border: var(--neet-border);
+
+  --color-iit: var(--iit);
+  --color-iit-foreground: var(--iit-foreground);
+  --color-iit-soft: var(--iit-soft);
+  --color-iit-soft-foreground: var(--iit-soft-foreground);
+  --color-iit-border: var(--iit-border);
+
+  /* Font defaults; Next.js font variables may override these when supplied. */
+  --font-sans: var(--font-inter, Inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono:
-    var(--font-spline-sans-mono), ui-monospace, SFMono-Regular, monospace;
-  --font-mona: var(--font-mona-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-martian: var(--font-martian-mono), ui-monospace, monospace;
-  --font-spline: var(--font-spline-sans-mono), ui-monospace, monospace;
+    var(--font-spline-sans-mono, ui-monospace), SFMono-Regular, monospace;
 }
 
 /* ========================================================================
-   5. GLOBAL STYLES
+   5. GLOBAL BASE STYLES
    ======================================================================== */
-
-* {
-  @apply border-border;
-}
 
 html {
   color-scheme: light;
+  scroll-behavior: smooth;
 }
 
 html.dark {
@@ -479,47 +637,64 @@ html.dark {
 }
 
 body {
-  @apply bg-background text-foreground;
+  min-height: 100vh;
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans, Inter, ui-sans-serif, system-ui, sans-serif);
+}
+
+::selection {
+  background: var(--brand-gold);
+  color: var(--brand-navy);
 }
 
 :focus-visible {
   outline: 2px solid var(--ring);
-  outline-offset: 2px;
-}
-
-::selection {
-  background: var(--selection);
-  color: var(--selection-foreground);
+  outline-offset: 3px;
 }
 
 /* ========================================================================
-   6. DDA ACADEMIC GRID BACKGROUND
-   Grid color adapts to the active theme.
+   6. ACADEMY GRID DECORATION
+   Apply alongside the section's normal background. Keep it subtle.
    ======================================================================== */
 
 .academic-grid {
   background-image:
     linear-gradient(
       to right,
-      color-mix(in srgb, var(--grid-line) 12%, transparent) 1px,
+      color-mix(in srgb, var(--grid-line) 6%, transparent) 1px,
       transparent 1px
     ),
     linear-gradient(
       to bottom,
-      color-mix(in srgb, var(--grid-line) 12%, transparent) 1px,
+      color-mix(in srgb, var(--grid-line) 6%, transparent) 1px,
       transparent 1px
     );
-
   background-size: 48px 48px;
-
-  /* Fade the grid towards the edges. */
-  mask-image: radial-gradient(ellipse at center, black 20%, transparent 85%);
-
   -webkit-mask-image: radial-gradient(
     ellipse at center,
-    black 20%,
+    #000 20%,
     transparent 85%
+  );
+  mask-image: radial-gradient(ellipse at center, #000 20%, transparent 85%);
+}
+
+/* ========================================================================
+   7. OPTIONAL BRAND GRADIENTS
+   Use sparingly: solid brand colours should remain the default.
+   ======================================================================== */
+
+.brand-gradient {
+  background-image: linear-gradient(
+    110deg,
+    var(--brand-navy),
+    var(--brand-blue)
   );
 }
 
-
+.hero-highlight-gradient {
+  background-image: linear-gradient(105deg, var(--brand-red), #ef4444);
+  color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+}

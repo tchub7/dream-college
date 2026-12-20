@@ -10,9 +10,10 @@ import "./globals.css";
 import { cn } from "@/lib/utils";
 import AppTheme from "./provider/theme/AppTheme";
 import Ribbon from "./provider/ribbon/Ribbon";
-import NavigationMenu from "./provider/NavigationMenu";
+import NavigationMenu from "./provider/navbar/NavigationMenu";
 import { BreakpointIndicator } from "./provider/theme/BreakPointer";
-import NavigationBar from "./navbar/NavigationBar";
+import NavigationBar from "./provider/navbar/NavigationBar";
+import Footer from "./(website)/footer/page";
 
 // Primary font: All application content
 const inter = Inter({
@@ -57,14 +58,14 @@ export default function RootLayout({
         "h-full antialiased",
       )}
     >
-      <body className="flex min-h-full flex-col font-sans">
+      <body className="bg-surface text-foreground flex min-h-full flex-col font-sans">
         <div
           aria-hidden="true"
-          className="bg-foreground/5 pointer-events-none fixed left-3 min-h-screen w-px"
+          className="pointer-events-none fixed left-3 min-h-screen w-[0.5px]"
         />
         <div
           aria-hidden="true"
-          className="bg-foreground/5 pointer-events-none fixed right-3 min-h-screen w-px"
+          className="pointer-events-none fixed right-3 min-h-screen w-[0.5px]"
         />
 
         <AppTheme>
@@ -73,6 +74,7 @@ export default function RootLayout({
           {/* <NavigationMenu /> */}
           {children}
           <BreakpointIndicator />
+          <Footer />
         </AppTheme>
       </body>
     </html>

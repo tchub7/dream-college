@@ -1,9 +1,12 @@
 import { cn } from "@/lib/utils";
-import HeroSection from "./home/HeroSection";
+
 import { Contact } from "lucide-react";
 import OurMilestones from "./provider/achivements/OurMilestones";
-import AboutPage from "./about/page";
+
 import { Suspense } from "react";
+import HeroSection from "./(website)/home/HeroSection";
+import AboutPage from "./(website)/about/page";
+import Footer from "./(website)/footer/page";
 
 export default function Home() {
   return (
