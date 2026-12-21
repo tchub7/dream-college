@@ -5,24 +5,24 @@
 
 /* ========================================================================
    1. BRAND PRIMITIVES
-   Source of truth: Dream Defence Academy logo, brochures and admission art.
+   Source of truth: Dream Defence Academy PDF brochure & admission art.
    Change actual brand HEX values here; semantic tokens consume these values.
    ======================================================================== */
 
 :root {
-  /* Core brand */
-  --brand-navy: #172554; /* Royal Navy */
-  --brand-navy-deep: #0b1929; /* Deep Navy */
-  --brand-navy-mid: #1e3a8a; /* Supporting Royal Blue */
+  /* Core brand (Updated to match PDF) */
+  --brand-navy: #0f244d; /* PDF Navy Blue */
+  --brand-navy-deep: #0b1936; /* Deep Navy */
+  --brand-navy-mid: #1a3a70; /* Supporting Royal Blue */
   --brand-blue: #1e40af; /* Logo tab / strong blue surface */
 
-  --brand-red: #d62839; /* Dream logo / admissions red */
-  --brand-red-hover: #b91c2c;
-  --brand-red-deep: #991b1b;
+  --brand-red: #c4161c; /* PDF Crimson Red */
+  --brand-red-hover: #a31217;
+  --brand-red-deep: #850e12;
 
-  --brand-gold: #f4b82a; /* Premium gold */
-  --brand-gold-hover: #e5a916;
-  --brand-gold-soft: #fff7d6;
+  --brand-gold: #ffd100; /* PDF Bright Yellow Accent */
+  --brand-gold-hover: #e6bc00;
+  --brand-gold-soft: #fff9d6;
 
   --brand-sky: #38bdf8; /* Supporting highlight, not dominant */
 
@@ -67,7 +67,7 @@
 
   --surface: #ffffff;
   --surface-foreground: var(--brand-navy);
-  --surface-subtle: #f8fafc;
+  --surface-subtle: #edf2f7; /* PDF Soft Cool Gray */
   --surface-raised: #ffffff;
 
   --card: #ffffff;
@@ -82,27 +82,27 @@
   --muted: #f4f4f5;
   --muted-foreground: #52525b;
 
-  /* Primary = Royal Navy: main identity, navigation and standard actions */
+  /* Primary = Navy Blue: main identity, navigation and standard actions */
   --primary: var(--brand-navy);
   --primary-foreground: #ffffff;
-  --primary-hover: #1e3a8a;
+  --primary-hover: var(--brand-navy-mid);
   --primary-border: #1e40af;
-  --primary-soft: #eff6ff;
-  --primary-soft-foreground: #172554;
+  --primary-soft: #edf2f7;
+  --primary-soft-foreground: var(--brand-navy);
 
-  /* Secondary = Dream Red: important actions and brand emphasis */
+  /* Secondary = Crimson Red: important actions and brand emphasis */
   --secondary: var(--brand-red);
   --secondary-foreground: #ffffff;
   --secondary-hover: var(--brand-red-hover);
-  --secondary-border: #b91c2c;
+  --secondary-border: var(--brand-red-hover);
   --secondary-soft: #fef2f2;
   --secondary-soft-foreground: #991b1b;
 
-  /* Accent = Gold: highlights, achievements and supporting CTAs */
+  /* Accent = Bright Yellow/Gold: highlights, achievements and supporting CTAs */
   --accent: var(--brand-gold);
   --accent-foreground: var(--brand-navy);
   --accent-hover: var(--brand-gold-hover);
-  --accent-border: #d49b12;
+  --accent-border: #d4aa00;
   --accent-soft: var(--brand-gold-soft);
   --accent-soft-foreground: #713f12;
 
@@ -144,24 +144,24 @@
   --destructive-soft-foreground: #991b1b;
   --destructive-border: #fecaca;
 
-  /* Navbar: Blue 900 + Gold combination */
-  --nav-surface: #1e3a8a; /* Blue 900: main navbar */
+  /* Navbar: Navy + Gold combination */
+  --nav-surface: var(--brand-navy-mid);
   --nav-surface-foreground: #ffffff;
-  --nav-bar: #172554; /* Blue 950: supporting/bottom bar */
+  --nav-bar: var(--brand-navy);
   --nav-bar-foreground: #ffffff;
-  --nav-logo-tab: #1e40af; /* Blue 800: center logo tab */
-  --nav-logo-surface: #1e40af; /* Alias used by concave logo curves */
-  --nav-foreground: #ffffff; /* Regular navigation links */
+  --nav-logo-tab: var(--brand-blue);
+  --nav-logo-surface: var(--brand-blue);
+  --nav-foreground: #ffffff;
   --nav-muted-foreground: #dbeafe;
-  --nav-active: #f4b82a; /* Gold: active navigation */
-  --nav-active-foreground: #172554;
-  --nav-hover: #1e40af; /* Blue 800: hover surface */
+  --nav-active: var(--brand-gold);
+  --nav-active-foreground: var(--brand-navy);
+  --nav-hover: var(--brand-blue);
   --nav-hover-foreground: #ffffff;
-  --nav-link-hover: #1e40af; /* Alias used by NavigationBar */
-  --nav-cta: #f4b82a; /* Gold: Login button */
-  --nav-cta-foreground: #172554;
-  --nav-cta-hover: #e5a916;
-  --nav-subbar: #172554; /* Blue 950: bottom identity strip */
+  --nav-link-hover: var(--brand-blue);
+  --nav-cta: var(--brand-gold);
+  --nav-cta-foreground: var(--brand-navy);
+  --nav-cta-hover: var(--brand-gold-hover);
+  --nav-subbar: var(--brand-navy);
   --nav-border: #3b82f6;
 
   /* Hero section */
@@ -256,7 +256,7 @@
   --surface: #111827;
   --surface-foreground: #fafafa;
   --surface-subtle: #181f2d;
-  --surface-raised: #172554;
+  --surface-raised: var(--brand-navy);
 
   --card: #111827;
   --card-foreground: #fafafa;
@@ -272,13 +272,13 @@
 
   /* Primary = bright blue for dark surfaces */
   --primary: #60a5fa;
-  --primary-foreground: #0b1929;
+  --primary-foreground: var(--brand-navy-deep);
   --primary-hover: #93c5fd;
   --primary-border: #3b82f6;
-  --primary-soft: #172554;
+  --primary-soft: var(--brand-navy);
   --primary-soft-foreground: #dbeafe;
 
-  /* Secondary = brighter Dream Red */
+  /* Secondary = brighter Crimson Red */
   --secondary: #f87171;
   --secondary-foreground: #450a0a;
   --secondary-hover: #fca5a5;
@@ -286,21 +286,21 @@
   --secondary-soft: #450a0a;
   --secondary-soft-foreground: #fecaca;
 
-  /* Accent = Gold */
+  /* Accent = Soft Gold for dark mode readability */
   --accent: #f7c94c;
-  --accent-foreground: #172554;
+  --accent-foreground: var(--brand-navy);
   --accent-hover: #facc15;
   --accent-border: #b8952d;
   --accent-soft: #422006;
   --accent-soft-foreground: #fde68a;
 
-  /* Dedicated hero actions: accessible blue CTA on dark surfaces */
+  /* Dedicated hero actions */
   --cta-enroll: #60a5fa;
-  --cta-enroll-foreground: #0b1929;
+  --cta-enroll-foreground: var(--brand-navy-deep);
   --cta-enroll-hover: #93c5fd;
 
   --cta-courses: #f7c94c;
-  --cta-courses-foreground: #172554;
+  --cta-courses-foreground: var(--brand-navy);
   --cta-courses-hover: #facc15;
 
   /* Status colours */
@@ -332,39 +332,39 @@
   --destructive-soft-foreground: #fecaca;
   --destructive-border: #991b1b;
 
-  /* Navbar: same Blue 900 + Gold brand combination in dark mode */
-  --nav-surface: #1e3a8a; /* Blue 900: main navbar */
+  /* Navbar: consistent brand combination */
+  --nav-surface: var(--brand-navy-mid);
   --nav-surface-foreground: #ffffff;
-  --nav-bar: #172554; /* Blue 950: supporting/bottom bar */
+  --nav-bar: var(--brand-navy);
   --nav-bar-foreground: #ffffff;
-  --nav-logo-tab: #1e40af; /* Blue 800: center logo tab */
-  --nav-logo-surface: #1e40af;
+  --nav-logo-tab: var(--brand-blue);
+  --nav-logo-surface: var(--brand-blue);
   --nav-foreground: #ffffff;
   --nav-muted-foreground: #dbeafe;
-  --nav-active: #f4b82a; /* Gold: active navigation */
-  --nav-active-foreground: #172554;
-  --nav-hover: #1e40af;
+  --nav-active: #f7c94c;
+  --nav-active-foreground: var(--brand-navy);
+  --nav-hover: var(--brand-blue);
   --nav-hover-foreground: #ffffff;
-  --nav-link-hover: #1e40af;
-  --nav-cta: #f4b82a; /* Gold: Login button */
-  --nav-cta-foreground: #172554;
-  --nav-cta-hover: #e5a916;
-  --nav-subbar: #172554;
+  --nav-link-hover: var(--brand-blue);
+  --nav-cta: #f7c94c;
+  --nav-cta-foreground: var(--brand-navy);
+  --nav-cta-hover: #facc15;
+  --nav-subbar: var(--brand-navy);
   --nav-border: #3b82f6;
 
   /* Hero section */
   --hero-title: #f8fafc;
   --hero-description: #cbd5e1;
   --hero-highlight: #f87171;
-  --hero-badge: #172554;
+  --hero-badge: var(--brand-navy);
   --hero-badge-foreground: #ffffff;
   --hero-badge-border: #f7c94c;
   --hero-grid: #60a5fa;
 
   /* Admissions / promotional blocks */
-  --admissions: #b91c2c;
+  --admissions: var(--brand-red-hover);
   --admissions-foreground: #ffffff;
-  --achievement: #172554;
+  --achievement: var(--brand-navy);
   --achievement-foreground: #ffffff;
   --achievement-highlight: #f7c94c;
 
@@ -391,8 +391,8 @@
   --navy-wing-border: #075985;
 
   --airforce: #60a5fa;
-  --airforce-foreground: #172554;
-  --airforce-soft: #172554;
+  --airforce-foreground: var(--brand-navy);
+  --airforce-soft: var(--brand-navy);
   --airforce-soft-foreground: #bfdbfe;
   --airforce-border: #1e40af;
 
