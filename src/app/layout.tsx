@@ -15,7 +15,7 @@ import AppTheme from "@/provider/theme/AppTheme";
 import Ribbon from "@/provider/ribbon/Ribbon";
 import NavigationBar from "@/provider/navbar/NavigationBar";
 import Footer from "./(website)/footer/page";
-import { Analytics } from '@vercel/analytics/next';
+import { Analytics } from "@vercel/analytics/next";
 
 // -------------------------------------------------
 // Fonts
@@ -71,7 +71,6 @@ export default function RootLayout({
         "h-full antialiased",
       )}
     >
-           <Analytics />
       <body className="bg-surface text-foreground flex min-h-full flex-col font-sans">
         <AppTheme>
           <Ribbon />
@@ -85,6 +84,9 @@ export default function RootLayout({
 
           <Footer />
         </AppTheme>
+        <Suspense fallback={null}>
+          <Analytics />
+        </Suspense>
       </body>
     </html>
   );
