@@ -66,7 +66,6 @@ function NavigationBar({ children }: { children?: React.ReactNode }) {
       )}
     >
       <div className="absolute top-0 right-5 hidden w-10 items-center justify-center gap-2 xl:flex xl:flex-col">
-        <span className="text-foreground/80 text-xs font-light">Mode</span>
         <ThemeToggle />
       </div>
 
