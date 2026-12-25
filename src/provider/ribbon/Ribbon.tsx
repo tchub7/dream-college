@@ -35,12 +35,13 @@ export default function Ribbon({ className }: RibbonProps) {
     >
       <div className="relative flex h-full w-full items-center">
         {/* Left Bell Badge */}
-        <div className="bg-brand-navy-deep relative z-20 -mr-3 flex h-full shrink-0 items-center justify-center rounded-r-2xl px-3 pr-4 shadow-[4px_0_12px_rgba(0,0,0,0.20)]">
-          <BellRing
+        {/* <div className="bg-brand-navy-deep relative z-20 -mr-3 flex h-full shrink-0 items-center justify-center rounded-r-2xl px-3 pr-4 shadow-[4px_0_12px_rgba(0,0,0,0.20)]">
+          {/* <BellRing
             size={15}
             className="text-accent hover:text-accent-hover transition-colors"
-          />
-        </div>
+          /> */}
+        {/* </div>
+         */}
 
         <RibbonWrapper>
           {[...RibbonMessages, ...RibbonMessages].map(
@@ -51,22 +52,22 @@ export default function Ribbon({ className }: RibbonProps) {
                 <div
                   key={`${item.id}-${index}`}
                   aria-hidden={isDuplicate || undefined}
-                  className="flex h-full shrink-0 items-center justify-center px-6 font-mono font-normal whitespace-nowrap select-none"
+                  className="font-mona flex h-full shrink-0 items-center justify-center px-6 font-normal tracking-wider whitespace-nowrap select-none"
                 >
                   <ChevronRight
                     size={15}
-                    className="text-accent mr-1 shrink-0 rounded-full"
+                    className="mr-1.5 mb-0.5 shrink-0 rounded-full bg-red-500 text-white"
                   />
                   <span>{item.message}</span>
                   <Link
                     href={`/notifications?id=${item.id}`}
                     tabIndex={isDuplicate ? -1 : undefined}
-                    className="text-accent hover:bg-accent-hover hover:text-accent-foreground ml-2 flex items-center justify-center gap-1 rounded-2xl px-1 py-0.5 font-medium transition-colors hover:underline"
+                    className="text-success hover:text-success-soft-foreground active:text-success-soft-foreground ml-2 flex items-center justify-center gap-1 rounded-2xl px-1 py-0.5 font-medium transition-colors hover:underline"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    link
                     <ExternalLink size={12} className="mb-0.5 text-white" />
+                    link here
                   </Link>
                 </div>
               );

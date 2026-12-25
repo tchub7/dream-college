@@ -88,12 +88,12 @@
   --cta-courses-hover: var(--brand-gold-hover);
 
   /* Status colours */
-  --success: #15803d;
-  --success-foreground: #ffffff;
-  --success-hover: #166534;
-  --success-soft: #f0fdf4;
-  --success-soft-foreground: #166534;
-  --success-border: #bbf7d0;
+  --success: #4ade80;
+  --success-foreground: #052e16;
+  --success-hover: #86efac;
+  --success-soft: #052e16;
+  --success-soft-foreground: #bbf7d0;
+  --success-border: #166534;
 
   --warning: #b45309;
   --warning-foreground: #ffffff;

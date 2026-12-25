@@ -37,11 +37,11 @@ export default function HeroSection() {
           {/* Badge */}
           <div
             className={cn(
-              "mb-5 inline-flex items-center gap-2.5 rounded-full border",
-              "px-4 py-1.5 shadow-md transition-all duration-300",
+              "mb-5 inline-flex items-center gap-2.5 rounded-full",
+              "px-4 py-1.5 transition-all duration-300",
               "lg:mb-6",
               "bg-hero-badge border-hero-badge-border/70",
-              "ring-hero-badge-border/20 ring-1",
+              "shadow-foreground shadow-xs",
             )}
           >
             <span className="relative inline-flex size-2.5 shrink-0 items-center justify-center">
@@ -110,7 +110,8 @@ export default function HeroSection() {
                   <span
                     aria-hidden="true"
                     className={cn(
-                      "bg-secondary absolute inset-0 -skew-x-12",
+                      "absolute inset-0 -skew-x-12 bg-linear-to-tr",
+                      "from-blue-500 via-blue-500 to-blue-600",
                       "rounded-xs shadow-sm",
                     )}
                   />
