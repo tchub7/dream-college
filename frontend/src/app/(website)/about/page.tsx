@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
-  ArrowRight,
+
   Award,
   BookOpen,
   Compass,
@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 
 import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
+
 
 export const metadata: Metadata = {
   title: "About Us | Dream Defence Academy & Junior College",

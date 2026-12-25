@@ -10,7 +10,6 @@ import "./globals.css";
 import { cn } from "@/lib/utils";
 import AppTheme from "./provider/theme/AppTheme";
 import Ribbon from "./provider/ribbon/Ribbon";
-import NavigationMenu from "./provider/navbar/NavigationMenu";
 import { BreakpointIndicator } from "./provider/theme/BreakPointer";
 import NavigationBar from "./provider/navbar/NavigationBar";
 import Footer from "./(website)/footer/page";
@@ -73,7 +72,7 @@ export default function RootLayout({
           <NavigationBar />
           {/* <NavigationMenu /> */}
           {children}
-          <BreakpointIndicator />
+          {/* <BreakpointIndicator /> */}
           <Footer />
         </AppTheme>
       </body>

@@ -1,11 +1,20 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useRef, useState, useEffect } from "react";
 import Image from "next/image";
+
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  type CarouselApi,
+} from "@/components/ui/carousel";
 
 import { cn } from "@/lib/utils";
 import { useRouter, useSearchParams } from "next/navigation";
+
 import { defencelogo, DefenceLogos } from "./milestoneAssests";
 import DefenceForceCard from "./DefenceForceCard";
 
@@ -16,44 +25,43 @@ interface MilestoneTabItem {
 }
 
 const MILESTONE_TABS: MilestoneTabItem[] = [
-  { id: "navy", name: "Indian Navy", searchKey: "Navy" },
   { id: "army", name: "Indian Army", searchKey: "Army" },
+  { id: "navy", name: "Indian Navy", searchKey: "Navy" },
   { id: "airforce", name: "Indian Air Force", searchKey: "airforce" },
 ];
 
 const forcesData = [
-  {
-    id: "navy",
-    forceName: "Indian Navy",
-    logoUrl: "/logos/navy-logo.png",
-    description: "Building careers with courage and commitment",
-    totalStudents: "610+",
-    jobLink: "/auth/signup", // Example Link
-    categories: [
-      { name: "MR", count: "320+" },
-      { name: "SSR", count: "290+" },
-    ],
-  },
   {
     id: "army",
     forceName: "Indian Army",
     logoUrl: "/logos/army-logo.png",
     description: "Serving with courage, discipline and dedication",
     totalStudents: "1,040+",
-    jobLink: "/auth/signup", // Example Link
+    jobLink: "/auth/signup",
     categories: [
       { name: "GD", count: "780+" },
       { name: "NURSING", count: "260+" },
     ],
   },
-
+  {
+    id: "navy",
+    forceName: "Indian Navy",
+    logoUrl: "/logos/navy-logo.png",
+    description: "Building careers with courage and commitment",
+    totalStudents: "610+",
+    jobLink: "/auth/signup",
+    categories: [
+      { name: "MR", count: "320+" },
+      { name: "SSR", count: "290+" },
+    ],
+  },
   {
     id: "airforce",
     forceName: "Indian Air Force",
     logoUrl: "/logos/airforce-logo.png",
     description: "Preparing aspirants to rise above the ordinary",
     totalStudents: "350+",
-    jobLink: "/auth/signup", // Example Link
+    jobLink: "/auth/signup",
     categories: [
       { name: "GD", count: "180+" },
       { name: "AIRMEN", count: "170+" },
@@ -69,26 +77,82 @@ const getLogo = (name: string): defencelogo | undefined =>
 export default function OurMilestones(): React.JSX.Element {
   const router = useRouter();
   const searchParams = useSearchParams();
+
   const sectionRef = useRef<HTMLDivElement | null>(null);
 
-  const activeTab = searchParams.get("tab") ?? "army";
+  const [carouselApi, setCarouselApi] = useState<CarouselApi>();
 
-  const handleTabChange = (val: string) => {
-    router.replace(`?tab=${val}`, { scroll: false });
+  const requestedTab = searchParams.get("tab") ?? "army";
+
+  const activeTab = forcesData.some((force) => force.id === requestedTab)
+    ? requestedTab
+    : "army";
+
+  // Update URL and active tab.
+  const handleTabChange = (value: string) => {
+    if (!forcesData.some((force) => force.id === value)) return;
+
+    const params = new URLSearchParams(searchParams.toString());
+    params.set("tab", value);
+
+    router.replace(`?${params.toString()}`, {
+      scroll: false,
+    });
+
     sectionRef.current?.scrollIntoView({
       behavior: "smooth",
       block: "nearest",
     });
   };
 
+  // Move carousel when tab changes.
+  useEffect(() => {
+    const selectedIndex = forcesData.findIndex(
+      (force) => force.id === activeTab,
+    );
+
+    if (selectedIndex !== -1) {
+      carouselApi?.scrollTo(selectedIndex);
+    }
+  }, [activeTab, carouselApi]);
+
+  // Update active tab when user swipes carousel on mobile.
+  useEffect(() => {
+    if (!carouselApi) return;
+
+    const handleSelect = () => {
+      // Desktop displays all three cards simultaneously.
+      // Swipe-based selection is relevant on mobile.
+      if (window.matchMedia("(min-width: 768px)").matches) return;
+
+      const selectedIndex = carouselApi.selectedScrollSnap();
+      const selectedForce = forcesData[selectedIndex];
+
+      if (selectedForce && selectedForce.id !== activeTab) {
+        const params = new URLSearchParams(searchParams.toString());
+        params.set("tab", selectedForce.id);
+
+        router.replace(`?${params.toString()}`, {
+          scroll: false,
+        });
+      }
+    };
+
+    carouselApi.on("select", handleSelect);
+
+    return () => {
+      carouselApi.off("select", handleSelect);
+    };
+  }, [carouselApi, activeTab, router, searchParams]);
+
   const triggerClass = cn(
-    "group relative flex flex-col size-22  md:size-30 items-center justify-center overflow-hidden",
+    "group relative flex size-20 flex-col items-center justify-center  sm:size-24 lg:size-28",
     "rounded-xl border border-transparent",
     "transition-all duration-300",
-    "text-muted-foreground",
+    "text-muted-foreground ",
     "hover:bg-muted/60 hover:text-foreground",
     "data-[state=active]:border-primary/30",
-    "data-[state=active]:bg-primary/10",
+    "data-[state=active]:bg-primary-soft",
     "data-[state=active]:text-primary",
     "data-[state=active]:shadow-md",
   );
@@ -97,25 +161,23 @@ export default function OurMilestones(): React.JSX.Element {
     <section
       ref={sectionRef}
       className={cn(
-        "relative flex min-h-fit w-full justify-center",
-        "my-2 overflow-hidden px-4",
-        "text-foreground rounded-2xl",
+        "relative flex min-h-fit w-full justify-center py-10 sm:py-12 lg:py-16",
+        "text-foreground",
       )}
     >
-      {/* Background radial glow */}
+      {/* Seamless Background Radial Glow */}
       <div
         aria-hidden="true"
-        className={cn(
-          "pointer-events-none absolute inset-0",
-          "bg-[radial-gradient(circle_at_50%_20%,var(--accent),transparent_50%)]",
-          "opacity-[0.08]",
-        )}
+        className="pointer-events-none absolute -top-24 left-1/2 -z-10 h-125 w-190 -translate-x-1/2 rounded-full opacity-[0.12] blur-[140px] dark:opacity-[0.10]"
+        style={{
+          background:
+            "radial-gradient(circle, var(--accent) 0%, transparent 70%)",
+        }}
       />
 
-      <div className="relative z-10 flex w-full max-w-6xl flex-col items-center">
-        {/* Navigation Tabs (Top) */}
+      <div className="relative z-10 flex w-11/12 max-w-6xl flex-col items-center py-5 xl:max-w-7xl">
+        {/* Navigation Tabs */}
         <Tabs
-          defaultValue="army"
           value={activeTab}
           onValueChange={handleTabChange}
           className="flex w-full flex-col items-center"
@@ -123,12 +185,11 @@ export default function OurMilestones(): React.JSX.Element {
           <div className="flex w-full justify-center">
             <TabsList
               className={cn(
-                "inline-flex h-auto items-center gap-2 md:gap-4",
-                "border-border rounded-2xl border",
-                "bg-card/90 p-2 shadow-md backdrop-blur-sm",
+                "inline-flex h-auto items-center gap-2 sm:gap-3 lg:gap-4",
+                "border-border bg-card/90 rounded-2xl border p-1.5 shadow-md backdrop-blur-sm sm:p-2",
               )}
             >
-              {MILESTONE_TABS.map((tab: MilestoneTabItem) => {
+              {MILESTONE_TABS.map((tab) => {
                 const logo = getLogo(tab.searchKey);
 
                 return (
@@ -138,14 +199,14 @@ export default function OurMilestones(): React.JSX.Element {
                     aria-label={tab.name}
                     className={triggerClass}
                   >
-                    <div className="relative size-15 md:size-22">
+                    <div className="relative size-12 sm:size-15 lg:size-18">
                       {logo?.href && (
                         <Image
                           src={logo.href}
                           alt={logo.name}
-                          priority={true}
+                          priority
                           fill
-                          sizes="(max-width: 768px) 100vw, (max-width: 1200px) vw, 40vw"
+                          sizes="(max-width: 640px) 48px, (max-width: 1024px) 60px, 72px"
                           className={cn(
                             "object-contain p-1",
                             "transition-transform duration-300",
@@ -154,18 +215,19 @@ export default function OurMilestones(): React.JSX.Element {
                         />
                       )}
                     </div>
-                    {/* Active highlight bar */}
+
                     <span
                       aria-hidden="true"
                       className={cn(
-                        "absolute bottom-0 left-1/2 h-1.5 w-4/5",
+                        "absolute bottom-0 left-1/2 h-1 w-4/5",
                         "-translate-x-1/2 rounded-full",
                         "via-primary bg-linear-to-r from-transparent to-transparent",
                         "opacity-0 transition-opacity duration-300",
                         "group-data-[state=active]:opacity-100",
                       )}
                     />
-                    <span className="pb-1 text-[10px] leading-tight font-semibold tracking-wider text-wrap uppercase">
+
+                    <span className="pb-1 text-[9px] leading-tight font-semibold tracking-wider text-wrap uppercase sm:text-[10px]">
                       {tab.name}
                     </span>
                   </TabsTrigger>
@@ -174,49 +236,86 @@ export default function OurMilestones(): React.JSX.Element {
             </TabsList>
           </div>
         </Tabs>
+
         {/* Heading Section */}
-        <div className="mx-auto mt-2 max-w-2xl py-4 text-center lg:my-4">
-          <h2
-            className={cn(
-              "text-3xl font-extrabold tracking-tight",
-              "sm:text-4xl md:text-5xl",
-            )}
-          >
+        <div className="mx-auto mt-4 mb-6 max-w-2xl text-center lg:mt-6 lg:mb-10">
+          <h2 className="text-foreground text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
             Serving With <span className="text-primary">Pride</span>
           </h2>
-          {/* <p
-            className={cn('mt-1 text-sm', 'text-muted-foreground sm:text-base')}
-          >
-            Our students have earned recognition across India&apos;s prestigious
-            defence forces.
-          </p> */}
         </div>
-        {/* 3 Cards Grid Layout */}
-        <div className="mt-2 grid w-full grid-cols-1 place-items-center gap-1 md:grid-cols-3 md:items-stretch lg:gap-1">
-          {forcesData.map((force) => {
+
+        {/* Defence Forces Carousel */}
+        <Carousel
+          setApi={setCarouselApi}
+          opts={{
+            align: "start",
+            loop: false,
+            dragFree: false,
+          }}
+          className="w-full"
+        >
+          <CarouselContent className="-ml-3 md:-ml-4 lg:-ml-7">
+            {forcesData.map((force) => {
+              const isActive = activeTab === force.id;
+
+              return (
+                <CarouselItem
+                  key={force.id}
+                  className={cn(
+                    "basis-full pl-3",
+                    "md:basis-1/3 md:pl-4",
+                    "lg:pl-7",
+                  )}
+                >
+                  <div className="flex h-full w-full justify-center pt-4 pb-2">
+                    <DefenceForceCard
+                      id={force.id}
+                      forceName={force.forceName}
+                      logoUrl={force.logoUrl}
+                      description={force.description}
+                      totalStudents={force.totalStudents}
+                      categories={force.categories}
+                      isActive={isActive}
+                      jobLink={force.jobLink}
+                      onSelect={() => handleTabChange(force.id)}
+                    />
+                  </div>
+                </CarouselItem>
+              );
+            })}
+          </CarouselContent>
+        </Carousel>
+        {/* Carousel Pagination */}
+        <div className="mt-6 flex items-center justify-center gap-2.5">
+          {forcesData.map((force, index) => {
             const isActive = activeTab === force.id;
+
             return (
-              <div
+              <button
                 key={force.id}
+                type="button"
+                aria-label={`Go to ${force.forceName}`}
+                aria-current={isActive ? "true" : undefined}
+                onClick={() => {
+                  carouselApi?.scrollTo(index);
+                  handleTabChange(force.id);
+                }}
                 className={cn(
-                  "w-full transition-all duration-500",
-                  // isActive true ayithe mobile/desktop renditlo kanipisthundi.
-                  // isActive false ayithe mobile lo hidden, kani md (desktop) size lo kanipisthundi.
-                  isActive ? "block" : "hidden md:block",
+                  "group flex h-5 items-center justify-center",
+                  "cursor-pointer rounded-full",
+                  "transition-all duration-300 ease-in-out",
                 )}
               >
-                <DefenceForceCard
-                  id={force.id}
-                  forceName={force.forceName}
-                  logoUrl={force.logoUrl}
-                  description={force.description}
-                  totalStudents={force.totalStudents}
-                  categories={force.categories}
-                  isActive={isActive}
-                  jobLink={force.jobLink}
-                  onSelect={() => handleTabChange(force.id)}
+                <span
+                  className={cn(
+                    "block h-2 rounded-full",
+                    "transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                    isActive
+                      ? "bg-primary w-7 shadow-sm"
+                      : "bg-border hover:bg-muted-foreground/60 w-2",
+                  )}
                 />
-              </div>
+              </button>
             );
           })}
         </div>

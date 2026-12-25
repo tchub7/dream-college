@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { Loader2 } from "lucide-react";
+
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 
@@ -20,42 +21,57 @@ export function NavAuthAction({
   isSigningOut,
   onSignOut,
 }: NavAuthActionProps) {
+  if (!isMounted || isSessionLoading) {
+    return (
+      <div className="hidden h-9 w-[76px] items-center justify-center xl:flex">
+        <Loader2
+          aria-label="Loading session"
+          className="text-muted-foreground size-4 animate-spin"
+        />
+      </div>
+    );
+  }
+
+  if (isUserLoggedIn) {
+    return (
+      <Button
+        type="button"
+        variant="destructive"
+        onClick={onSignOut}
+        disabled={isSigningOut}
+        className={cn(
+          "hidden h-9 rounded-full px-5 text-sm font-semibold",
+          "shadow-sm transition-all duration-200",
+          "hover:shadow-md active:scale-[0.97]",
+          "focus-visible:ring-destructive focus-visible:ring-2",
+          "focus-visible:ring-offset-2 xl:flex",
+        )}
+      >
+        {isSigningOut ? (
+          <>
+            <Loader2 className="size-4 animate-spin" />
+            Signing out...
+          </>
+        ) : (
+          "Logout"
+        )}
+      </Button>
+    );
+  }
+
   return (
-    <div className="relative z-30 flex shrink-0 items-center">
-      {!isMounted || isSessionLoading ? (
-        <div className="hidden h-9 w-18 items-center justify-center xl:flex">
-          <Loader2 className="text-muted-foreground size-4 animate-spin" />
-        </div>
-      ) : isUserLoggedIn ? (
-        <Button
-          type="button"
-          onClick={onSignOut}
-          disabled={isSigningOut}
-          className={cn(
-            "bg-destructive text-destructive-foreground hover:bg-destructive/90 hidden cursor-pointer rounded-lg px-3 py-2 text-sm font-semibold shadow-sm transition-all hover:shadow-md xl:flex",
-            "items-center gap-2 disabled:cursor-not-allowed disabled:opacity-70",
-          )}
-        >
-          {isSigningOut ? (
-            <>
-              <Loader2 className="size-4 animate-spin" />
-              Signing out...
-            </>
-          ) : (
-            "Logout"
-          )}
-        </Button>
-      ) : (
-        <Link
-          href="/auth/signup"
-          className={cn(
-            "hidden cursor-pointer items-center justify-center rounded-full px-5 py-2 text-sm font-semibold shadow-sm transition-all duration-200 xl:flex",
-            "bg-cta-enroll text-cta-enroll-foreground hover:shadow-md active:scale-95",
-          )}
-        >
-          Login
-        </Link>
+    <Button
+      className={cn(
+        "hidden h-9 rounded-full px-5 text-sm font-semibold xl:flex",
+        "bg-cta-enroll text-cta-enroll-foreground",
+        "hover:bg-cta-enroll-hover",
+        "shadow-sm transition-all duration-200",
+        "hover:shadow-md active:scale-[0.97]",
+        "focus-visible:ring-ring focus-visible:ring-2",
+        "focus-visible:ring-offset-2",
       )}
-    </div>
+    >
+      <Link href="/auth/login">Login</Link>
+    </Button>
   );
 }

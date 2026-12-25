@@ -5,69 +5,41 @@
 
 /* ========================================================================
    1. BRAND PRIMITIVES
-   Source of truth: Dream Defence Academy PDF brochure & admission art.
-   Change actual brand HEX values here; semantic tokens consume these values.
    ======================================================================== */
 
 :root {
-  /* Core brand (Updated to match PDF) */
-  --brand-navy: #0f244d; /* PDF Navy Blue */
-  --brand-navy-deep: #0b1936; /* Deep Navy */
-  --brand-navy-mid: #1a3a70; /* Supporting Royal Blue */
-  --brand-blue: #1e40af; /* Logo tab / strong blue surface */
+  /* Core brand (PDF Theme) */
+  --brand-navy: #0f244d;
+  --brand-navy-deep: #0b1936;
+  --brand-navy-mid: #1a3a70;
+  --brand-blue: #1e40af;
 
-  --brand-red: #c4161c; /* PDF Crimson Red */
+  --brand-red: #c4161c;
   --brand-red-hover: #a31217;
   --brand-red-deep: #850e12;
 
-  --brand-gold: #ffd100; /* PDF Bright Yellow Accent */
+  --brand-gold: #ffd100;
   --brand-gold-hover: #e6bc00;
   --brand-gold-soft: #fff9d6;
 
-  --brand-sky: #38bdf8; /* Supporting highlight, not dominant */
-
-  /* Neutrals */
-  --white: #ffffff;
-  --zinc-50: #fafafa;
-  --zinc-100: #f4f4f5;
-  --zinc-200: #e4e4e7;
-  --zinc-300: #d4d4d8;
-  --zinc-400: #a1a1aa;
-  --zinc-500: #71717a;
-  --zinc-600: #52525b;
-  --zinc-700: #3f3f46;
-  --zinc-800: #27272a;
-  --zinc-900: #18181b;
-  --zinc-950: #09090b;
-
-  /* Functional colours */
-  --green-700: #15803d;
-  --green-600: #16a34a;
-  --green-100: #dcfce7;
-  --amber-700: #b45309;
-  --amber-500: #f59e0b;
-  --amber-100: #fef3c7;
-  --info-blue: #0369a1;
-  --info-blue-soft: #e0f2fe;
-  --danger-red: #b91c1c;
-  --danger-red-soft: #fee2e2;
+  --brand-sky: #38bdf8;
 }
 
 /* ========================================================================
    2. LIGHT THEME
-   Neutral surfaces dominate; navy establishes trust; red and gold are accents.
    ======================================================================== */
 
 :root {
   color-scheme: light;
 
   /* Page and content surfaces */
-  --background: #ffffff;
+
+  --background: var(--color-zinc-50);
   --foreground: var(--brand-navy);
 
-  --surface: #ffffff;
+  --surface: #f8fafc;
   --surface-foreground: var(--brand-navy);
-  --surface-subtle: #edf2f7; /* PDF Soft Cool Gray */
+  --surface-subtle: #edf2f7;
   --surface-raised: #ffffff;
 
   --card: #ffffff;
@@ -82,7 +54,7 @@
   --muted: #f4f4f5;
   --muted-foreground: #52525b;
 
-  /* Primary = Navy Blue: main identity, navigation and standard actions */
+  /* Primary = Navy Blue */
   --primary: var(--brand-navy);
   --primary-foreground: #ffffff;
   --primary-hover: var(--brand-navy-mid);
@@ -90,7 +62,7 @@
   --primary-soft: #edf2f7;
   --primary-soft-foreground: var(--brand-navy);
 
-  /* Secondary = Crimson Red: important actions and brand emphasis */
+  /* Secondary = Crimson Red */
   --secondary: var(--brand-red);
   --secondary-foreground: #ffffff;
   --secondary-hover: var(--brand-red-hover);
@@ -98,7 +70,7 @@
   --secondary-soft: #fef2f2;
   --secondary-soft-foreground: #991b1b;
 
-  /* Accent = Bright Yellow/Gold: highlights, achievements and supporting CTAs */
+  /* Accent = Gold */
   --accent: var(--brand-gold);
   --accent-foreground: var(--brand-navy);
   --accent-hover: var(--brand-gold-hover);
@@ -106,7 +78,7 @@
   --accent-soft: var(--brand-gold-soft);
   --accent-soft-foreground: #713f12;
 
-  /* Dedicated hero actions: Royal Blue CTA */
+  /* Hero CTA */
   --cta-enroll: #1d4ed8;
   --cta-enroll-foreground: #ffffff;
   --cta-enroll-hover: #1e40af;
@@ -144,25 +116,12 @@
   --destructive-soft-foreground: #991b1b;
   --destructive-border: #fecaca;
 
-  /* Navbar: Navy + Gold combination */
-  --nav-surface: var(--brand-navy-mid);
-  --nav-surface-foreground: #ffffff;
+  /* Navbar (Simplified - Only what you actually use) */
   --nav-bar: var(--brand-navy);
   --nav-bar-foreground: #ffffff;
-  --nav-logo-tab: var(--brand-blue);
-  --nav-logo-surface: var(--brand-blue);
-  --nav-foreground: #ffffff;
-  --nav-muted-foreground: #dbeafe;
   --nav-active: var(--brand-gold);
-  --nav-active-foreground: var(--brand-navy);
-  --nav-hover: var(--brand-blue);
-  --nav-hover-foreground: #ffffff;
-  --nav-link-hover: var(--brand-blue);
-  --nav-cta: var(--brand-gold);
-  --nav-cta-foreground: var(--brand-navy);
-  --nav-cta-hover: var(--brand-gold-hover);
-  --nav-subbar: var(--brand-navy);
-  --nav-border: #3b82f6;
+  --nav-link: var(--brand-blue);
+  --nav-border: #cbd5e1;
 
   /* Hero section */
   --hero-title: var(--brand-navy);
@@ -243,7 +202,6 @@
 
 /* ========================================================================
    3. DARK THEME
-   Keep brand recognition, but brighten foreground/action colours for contrast.
    ======================================================================== */
 
 .dark {
@@ -270,7 +228,7 @@
   --muted: #1f2937;
   --muted-foreground: #cbd5e1;
 
-  /* Primary = bright blue for dark surfaces */
+  /* Primary */
   --primary: #60a5fa;
   --primary-foreground: var(--brand-navy-deep);
   --primary-hover: #93c5fd;
@@ -278,7 +236,7 @@
   --primary-soft: var(--brand-navy);
   --primary-soft-foreground: #dbeafe;
 
-  /* Secondary = brighter Crimson Red */
+  /* Secondary */
   --secondary: #f87171;
   --secondary-foreground: #450a0a;
   --secondary-hover: #fca5a5;
@@ -286,7 +244,7 @@
   --secondary-soft: #450a0a;
   --secondary-soft-foreground: #fecaca;
 
-  /* Accent = Soft Gold for dark mode readability */
+  /* Accent */
   --accent: #f7c94c;
   --accent-foreground: var(--brand-navy);
   --accent-hover: #facc15;
@@ -294,7 +252,7 @@
   --accent-soft: #422006;
   --accent-soft-foreground: #fde68a;
 
-  /* Dedicated hero actions */
+  /* Hero CTA */
   --cta-enroll: #60a5fa;
   --cta-enroll-foreground: var(--brand-navy-deep);
   --cta-enroll-hover: #93c5fd;
@@ -332,25 +290,12 @@
   --destructive-soft-foreground: #fecaca;
   --destructive-border: #991b1b;
 
-  /* Navbar: consistent brand combination */
-  --nav-surface: var(--brand-navy-mid);
-  --nav-surface-foreground: #ffffff;
+  /* Navbar (Simplified) */
   --nav-bar: var(--brand-navy);
-  --nav-bar-foreground: #ffffff;
-  --nav-logo-tab: var(--brand-blue);
-  --nav-logo-surface: var(--brand-blue);
-  --nav-foreground: #ffffff;
-  --nav-muted-foreground: #dbeafe;
+  --nav-bar-foreground: #f8fafc;
   --nav-active: #f7c94c;
-  --nav-active-foreground: var(--brand-navy);
-  --nav-hover: var(--brand-blue);
-  --nav-hover-foreground: #ffffff;
-  --nav-link-hover: var(--brand-blue);
-  --nav-cta: #f7c94c;
-  --nav-cta-foreground: var(--brand-navy);
-  --nav-cta-hover: #facc15;
-  --nav-subbar: var(--brand-navy);
-  --nav-border: #3b82f6;
+  --nav-link: #dbeafe; /* Fix: dark glass meeda readable light blue */
+  --nav-border: #334155;
 
   /* Hero section */
   --hero-title: #f8fafc;
@@ -431,8 +376,6 @@
 
 /* ========================================================================
    4. TAILWIND CSS v4 THEME MAPPING
-   Enables utilities such as bg-primary, text-primary-foreground,
-   bg-nav-surface, bg-cta-enroll and bg-army-soft.
    ======================================================================== */
 
 @theme inline {
@@ -526,24 +469,11 @@
   --color-destructive-soft-foreground: var(--destructive-soft-foreground);
   --color-destructive-border: var(--destructive-border);
 
-  /* Navbar */
-  --color-nav-surface: var(--nav-surface);
-  --color-nav-surface-foreground: var(--nav-surface-foreground);
+  /* Navbar (Clean & Minimal) */
   --color-nav-bar: var(--nav-bar);
   --color-nav-bar-foreground: var(--nav-bar-foreground);
-  --color-nav-logo-tab: var(--nav-logo-tab);
-  --color-nav-logo-surface: var(--nav-logo-surface);
-  --color-nav-foreground: var(--nav-foreground);
-  --color-nav-muted-foreground: var(--nav-muted-foreground);
+  --color-nav-link: var(--nav-link);
   --color-nav-active: var(--nav-active);
-  --color-nav-active-foreground: var(--nav-active-foreground);
-  --color-nav-hover: var(--nav-hover);
-  --color-nav-hover-foreground: var(--nav-hover-foreground);
-  --color-nav-link-hover: var(--nav-link-hover);
-  --color-nav-cta: var(--nav-cta);
-  --color-nav-cta-foreground: var(--nav-cta-foreground);
-  --color-nav-cta-hover: var(--nav-cta-hover);
-  --color-nav-subbar: var(--nav-subbar);
   --color-nav-border: var(--nav-border);
 
   /* Hero, admissions, achievements and footer */
@@ -617,10 +547,12 @@
   --color-iit-soft-foreground: var(--iit-soft-foreground);
   --color-iit-border: var(--iit-border);
 
-  /* Font defaults; Next.js font variables may override these when supplied. */
+  /* Font defaults */
   --font-sans: var(--font-inter, Inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono:
     var(--font-spline-sans-mono, ui-monospace), SFMono-Regular, monospace;
+  --font-mona:
+    var(--font-mona-sans, "Mona Sans"), ui-sans-serif, system-ui, sans-serif;
 }
 
 /* ========================================================================
@@ -655,7 +587,6 @@ body {
 
 /* ========================================================================
    6. ACADEMY GRID DECORATION
-   Apply alongside the section's normal background. Keep it subtle.
    ======================================================================== */
 
 .academic-grid {
@@ -681,7 +612,6 @@ body {
 
 /* ========================================================================
    7. OPTIONAL BRAND GRADIENTS
-   Use sparingly: solid brand colours should remain the default.
    ======================================================================== */
 
 .brand-gradient {
@@ -697,4 +627,31 @@ body {
   color: transparent;
   background-clip: text;
   -webkit-background-clip: text;
+}
+
+@keyframes nav-bell-ring {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+
+  15% {
+    transform: rotate(15deg);
+  }
+
+  30% {
+    transform: rotate(-12deg);
+  }
+
+  45% {
+    transform: rotate(9deg);
+  }
+
+  60% {
+    transform: rotate(-6deg);
+  }
+
+  75% {
+    transform: rotate(3deg);
+  }
 }

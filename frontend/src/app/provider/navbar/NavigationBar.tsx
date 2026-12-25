@@ -66,33 +66,35 @@ function NavigationBar({ children }: { children?: React.ReactNode }) {
       )}
     >
       <div className="absolute top-0 right-5 hidden w-10 items-center justify-center gap-2 xl:flex xl:flex-col">
-        <span
-          className={cn(
-            "dark:text-nav-foreground/80 text-foreground text-xs font-light",
-          )}
-        >
-          Mode
-        </span>{" "}
+        <span className="text-foreground/80 text-xs font-light">Mode</span>
         <ThemeToggle />
       </div>
 
       <div
         className={cn(
-          "bg-nav-active relative flex h-20 w-12/12 min-w-80 flex-col items-center justify-end overflow-hidden rounded-full bg-linear-to-r sm:w-11/12 md:h-21 xl:w-9/12 xl:min-w-280",
+          // Layout
+          "relative flex h-20 w-full min-w-80 flex-col items-center justify-start",
+          "overflow-hidden rounded-full sm:w-11/12 md:h-21 xl:w-9/12 xl:min-w-280",
+
+          // Light mode - Glassmorphism
+          "border-nav-border/80 border",
+          "bg-white/80 backdrop-blur-xl backdrop-saturate-150",
+          "shadow-[0_8px_32px_rgba(15,36,77,0.30),inset_0_1px_0_rgba(255,255,255,0.95)]",
+
+          // Dark mode - Deep Glassmorphism
+          "dark:border-white/10",
+          "dark:bg-slate-950/75",
+          "dark:shadow-[0_8px_32px_rgba(255,255,255,0.05),inset_0_1px_0_rgba(255,255,255,0.06)]",
         )}
       >
         {/* Top Center Tab (LOGO AND TITLE) */}
-        <div
-          className={cn(
-            "grid w-full grid-cols-[1fr_1fr_1fr] items-center justify-center px-5",
-          )}
-        >
-          {/* left section */}
-          <section className={cn("flex items-center justify-between")}>
+        <div className="grid w-full grid-cols-[1fr_1fr_1fr] items-center justify-center px-5 py-1">
+          {/* Left Section */}
+          <section className="flex items-center justify-between">
             <NavLinksGroup
               links={NAV_LINKS.slice(3)}
               pathname={pathname}
-              rotateChevronOnActive
+              // rotateChevronOnActive
             />
           </section>
 
@@ -100,18 +102,14 @@ function NavigationBar({ children }: { children?: React.ReactNode }) {
           <NavBrandTab />
 
           {/* Right Section */}
-          <section
-            className={cn(
-              "flex items-center justify-end gap-5 xl:justify-evenly",
-            )}
-          >
+          <section className="flex items-center justify-end gap-5 xl:justify-evenly">
             <NavLinksGroup
               links={NAV_LINKS.slice(0, 3)}
               pathname={pathname}
-              rotateChevronOnActive
+              // rotateChevronOnActive
             />
 
-            {/* login */}
+            {/* Login / Logout */}
             <NavAuthAction
               isMounted={isMounted}
               isSessionLoading={isSessionLoading}
@@ -120,7 +118,7 @@ function NavigationBar({ children }: { children?: React.ReactNode }) {
               onSignOut={handleSignOut}
             />
 
-            {/* mobile hamburger */}
+            {/* Mobile Hamburger */}
             <MobileNavButton
               isOpen={mobileOpen}
               onToggle={handleToggleMobile}
@@ -128,13 +126,9 @@ function NavigationBar({ children }: { children?: React.ReactNode }) {
           </section>
         </div>
 
-        {/* Bottom Full Bar (hello2) */}
-        <span
-          className={cn(
-            "text-nav-bar-foreground relative z-10 flex w-full items-center justify-center gap-2 bg-blue-900 p-1 py-1.5 text-[10px] font-semibold uppercase sm:gap-6 sm:text-xs sm:tracking-widest md:text-sm",
-          )}
-        >
-          <span>JUNIOR COLLEGE</span>•<span>DEFENCE ACADAMY</span>•
+        {/* Bottom Full Bar */}
+        <span className="border-border text-foreground relative z-10 flex h-full w-full items-center justify-center gap-2 border-t text-[10px] font-semibold uppercase sm:gap-6 sm:text-xs sm:tracking-widest md:text-sm">
+          <span>JUNIOR COLLEGE</span>•<span>DEFENCE ACADEMY</span>•
           <span>JEE | NEET | IIT</span>
         </span>
       </div>
