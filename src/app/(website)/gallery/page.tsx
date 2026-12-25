@@ -1,15 +1,14 @@
-'use client';
+"use client";
 
-import { useMemo, useState } from 'react';
+import { useMemo, useState } from "react";
 
-import studentsData from '../../../data/Defence_Academy_1000_Student_Objects.json';
-import { cn } from '@/lib/utils';
-
+import data from "../../../../data/Defence_Academy_1000_Student_Objects.json";
+import { cn } from "@/lib/utils";
 
 // const students = studentsData as studentDataType[];
 
 export default function Page() {
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState("");
   // const { data: session } = authClient.useSession();
   // const isUserLoggedIn = Boolean(session?.user);
   // const filteredStudents = useMemo(() => {
@@ -30,11 +29,11 @@ export default function Page() {
               }}
               placeholder="Search student, code, job, district..."
               className={cn(
-                'w-full rounded-xl border px-4 py-3',
-                'bg-background text-sm',
-                'outline-none',
-                'transition',
-                'focus:ring-accent/40 focus:ring-2',
+                "w-full rounded-xl border px-4 py-3",
+                "bg-background text-sm",
+                "outline-none",
+                "transition",
+                "focus:ring-accent/40 focus:ring-2",
               )}
               aria-label="Search students"
             />
@@ -51,11 +50,12 @@ export default function Page() {
             {hasSearch && (
               <button
                 type="button"
-                onClick={() => setSearchQuery('')}
+                onClick={() => setSearchQuery("")}
                 className={cn(
-                  'text-accent text-xs font-medium',
-                  'transition-opacity hover:opacity-70',
-                )}>
+                  "text-accent text-xs font-medium",
+                  "transition-opacity hover:opacity-70",
+                )}
+              >
                 Clear
               </button>
             )}
@@ -63,8 +63,6 @@ export default function Page() {
         </div>
 
         {/* Gallery */}
-       
-        
       </section>
     </main>
   );

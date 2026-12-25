@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
+
 import {
   Inter,
   Mona_Sans,
@@ -9,12 +11,15 @@ import {
 import "./globals.css";
 import { cn } from "@/lib/utils";
 
-import Footer from "./(website)/footer/page";
+import Footer from "./website/footer/page";
 import AppTheme from "@/provider/theme/AppTheme";
 import Ribbon from "@/provider/ribbon/Ribbon";
 import NavigationBar from "@/provider/navbar/NavigationBar";
 
-// Primary font: All application content
+// -------------------------------------------------
+// Fonts
+// -------------------------------------------------
+
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
@@ -35,10 +40,18 @@ const splineSansMono = Spline_Sans_Mono({
   variable: "--font-spline-sans-mono",
 });
 
+// -------------------------------------------------
+// Metadata
+// -------------------------------------------------
+
 export const metadata: Metadata = {
   title: "Dream Defence Academy",
   description: "Dream Defence Academy website",
 };
+
+// -------------------------------------------------
+// Root Layout
+// -------------------------------------------------
 
 export default function RootLayout({
   children,
@@ -60,10 +73,14 @@ export default function RootLayout({
       <body className="bg-surface text-foreground flex min-h-full flex-col font-sans">
         <AppTheme>
           <Ribbon />
-          <NavigationBar />
-          {/* <NavigationMenu /> */}
+
+          {/* Navigation has its own Suspense boundary */}
+          <Suspense fallback={null}>
+            <NavigationBar />
+          </Suspense>
+
           {children}
-          {/* <BreakpointIndicator /> */}
+
           <Footer />
         </AppTheme>
       </body>

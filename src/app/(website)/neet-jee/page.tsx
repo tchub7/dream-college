@@ -1,5 +1,5 @@
-import AcademicHeroSection from "../[force]/components/AcademicHeroSection";
-import { ACADEMIC_HERO_DATA } from "../[force]/components/ForceData";
+import AcademicHeroSection from "../force/components/AcademicHeroSection";
+import { ACADEMIC_HERO_DATA } from "../force/components/ForceData";
 
 export default function NeetJeePage() {
   return (

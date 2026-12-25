@@ -7,16 +7,13 @@ import CampusInfrastructure from "./(website)/campus/page";
 import StudentMonitoring from "./(website)/monitoring/StudentMonitoring";
 import DsatAdmissions from "./(website)/dsat/page";
 
-import {
-  ACADEMIC_HERO_DATA,
-  FORCE_HERO_DATA,
-} from "./(website)/[force]/components/ForceData";
-import ForceHeroSection from "./(website)/[force]/components/ForceHeroSection";
 import ScrollProgressRail from "@/provider/main/ScrollProgressRail";
 import { HOME_SECTIONS } from "@/provider/main/section.config";
 import SectionWrapper from "@/provider/main/SectionWrapper";
 import OurMilestones from "@/provider/achivements/OurMilestones";
 import NeetJeePage from "./(website)/neet-jee/page";
+import ForceHeroSection from "./(website)/force/components/ForceHeroSection";
+import { FORCE_HERO_DATA } from "./(website)/force/components/ForceData";
 
 export default function Home() {
   return (

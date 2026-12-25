@@ -300,6 +300,8 @@ export default function AdmissionPage() {
   // UI
   // --------------------------------------------------
 
+  const COPYRIGHT_YEAR = 2026;
+
   return (
     <main className="bg-background text-foreground min-h-screen">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
@@ -672,7 +674,7 @@ export default function AdmissionPage() {
                 )}
 
                 {/* STEP 2: CONTACT DETAILS */}
-  
+
                 {currentStep === 1 && (
                   <div className="space-y-6">
                     <div className="space-y-2">
@@ -907,8 +909,7 @@ export default function AdmissionPage() {
         {/* COPYRIGHT */}
 
         <div className="border-border text-muted-foreground mt-16 border-t pt-7 text-center text-xs">
-          © {new Date().getFullYear()} Dream Defence Academy. All rights
-          reserved.
+          © {COPYRIGHT_YEAR} Dream Defence Academy. All rights reserved.
         </div>
       </div>
     </main>
