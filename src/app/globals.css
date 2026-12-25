@@ -124,6 +124,7 @@
   --nav-border: #cbd5e1;
 
   /* Hero section */
+  
   --hero-title: var(--brand-navy);
   --hero-description: #52525b;
   --hero-highlight: var(--brand-red);
