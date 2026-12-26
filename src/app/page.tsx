@@ -83,19 +83,34 @@ export default function Home() {
             <OurMilestones />
           </SectionWrapper>
           {/*  */}
-          <SectionWrapper meta={HOME_SECTIONS[2]} className={cn("bg-army")}>
+          <SectionWrapper
+            meta={HOME_SECTIONS[2]}
+            className={cn("bg-army relative rounded-2xl")}
+          >
             <ForceHeroSection data={FORCE_HERO_DATA.army} />
+            <span
+              className={cn("bg-navy-wing absolute top-10 -z-10 h-full w-full")}
+            ></span>
           </SectionWrapper>
           {/*  */}
           <SectionWrapper
             meta={HOME_SECTIONS[2]}
-            className={cn("bg-navy-wing")}
+            className={cn("bg-navy-wing relative rounded-2xl")}
           >
             <ForceHeroSection data={FORCE_HERO_DATA.navy} />
+            <span
+              className={cn("bg-airforce absolute top-10 -z-10 h-full w-full")}
+            ></span>
           </SectionWrapper>
           {/*  */}
-          <SectionWrapper meta={HOME_SECTIONS[2]} className={cn("bg-airforce")}>
+          <SectionWrapper
+            meta={HOME_SECTIONS[2]}
+            className={cn("bg-airforce relative rounded-2xl")}
+          >
             <ForceHeroSection data={FORCE_HERO_DATA.airforce} />
+            <span
+              className={cn("absolute top-10 -z-10 h-full w-full bg-zinc-50")}
+            ></span>
           </SectionWrapper>
           {/*  */}
           <NeetJeePage />

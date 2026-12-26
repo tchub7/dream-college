@@ -12,6 +12,9 @@ interface NavLinkItem {
 }
 
 // 1. BUTTON ONLY (Pill lopala pettadaniki)
+
+import { Menu, X } from "lucide-react";
+
 interface MobileNavButtonProps {
   isOpen: boolean;
   onToggle: () => void;
@@ -24,38 +27,42 @@ export function MobileNavButton({ isOpen, onToggle }: MobileNavButtonProps) {
       onClick={onToggle}
       aria-expanded={isOpen}
       aria-controls="mobile-nav-menu"
-      aria-label={isOpen ? "Close menu" : "Open menu"}
+      aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
       className={cn(
-        "relative inline-flex size-9 cursor-pointer items-center justify-center rounded-full xl:hidden",
-        "bg-blue-900 text-white hover:bg-blue-800",
-        "transition-all duration-200 active:scale-95",
-        "focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none",
+        "group relative inline-flex size-8 items-center justify-center",
+        "rounded-full border border-white/15",
+        "bg-brand-navy text-white",
+        "shadow-[3px_3px_8px_rgba(15,36,77,0.22),inset_0_1px_0_rgba(255,255,255,0.12)]",
+        "transition-all duration-300 ease-out",
+        "hover:bg-brand-red hover:shadow-lg",
+        "active:scale-90",
+        "focus-visible:ring-brand-gold focus-visible:ring-2 focus-visible:outline-none",
       )}
     >
-      <span className="flex h-4 w-4 flex-col items-center justify-between">
-        <span
+      <span className="relative flex size-5 items-center justify-center">
+        <Menu
           className={cn(
-            "h-0.5 w-full rounded-full bg-current transition-all duration-300 ease-in-out",
-            isOpen ? "translate-y-1.75 rotate-45" : "translate-y-0 rotate-0",
+            "absolute size-5 transition-all duration-300",
+            isOpen
+              ? "scale-0 rotate-90 opacity-0"
+              : "scale-100 rotate-0 opacity-100",
           )}
+          strokeWidth={2.2}
         />
-        <span
+
+        <X
           className={cn(
-            "h-0.5 w-full rounded-full bg-current transition-all duration-200 ease-in-out",
-            isOpen ? "scale-x-0 opacity-0" : "scale-x-100 opacity-100",
+            "absolute size-5 transition-all duration-300",
+            isOpen
+              ? "scale-100 rotate-0 opacity-100"
+              : "scale-0 -rotate-90 opacity-0",
           )}
-        />
-        <span
-          className={cn(
-            "h-0.5 w-full rounded-full bg-current transition-all duration-300 ease-in-out",
-            isOpen ? "-translate-y-1.75 -rotate-45" : "translate-y-0 rotate-0",
-          )}
+          strokeWidth={2.2}
         />
       </span>
     </button>
   );
 }
-
 // 2. MENU ONLY (overflow-hidden div bayata pettadaniki)
 interface MobileNavMenuProps {
   isOpen: boolean;
