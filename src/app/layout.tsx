@@ -15,6 +15,8 @@ import AppTheme from "@/provider/theme/AppTheme";
 import Ribbon from "@/provider/ribbon/Ribbon";
 import NavigationBar from "@/provider/navbar/NavigationBar";
 import Footer from "./(website)/footer/page";
+import { Analytics } from "@vercel/analytics/next";
+import { BreakpointIndicator } from "@/provider/theme/BreakPointer";
 
 // -------------------------------------------------
 // Fonts
@@ -78,11 +80,14 @@ export default function RootLayout({
           <Suspense fallback={null}>
             <NavigationBar />
           </Suspense>
-
+          <BreakpointIndicator />
           {children}
 
           <Footer />
         </AppTheme>
+        <Suspense fallback={null}>
+          <Analytics />
+        </Suspense>
       </body>
     </html>
   );

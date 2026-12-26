@@ -151,14 +151,17 @@ export default function ForceHeroSection({ data }: ForceHeroSectionProps) {
             className={cn(
               "text-3xl leading-[1.06] font-extrabold",
               "sm:text-5xl lg:text-6xl xl:text-7xl",
+              "text-card-foreground",
             )}
           >
             {data.titleStart}
 
-            <span className={cn("text-brand-gold")}>{data.titleHighlight}</span>
+            <span className={cn("bg-red-500 px-1 text-white")}>
+              {data.titleHighlight}
+            </span>
 
             {data.titleEnd && (
-              <span className={cn("text-brand-gold mt-2 block")}>
+              <span className={cn("text-brand-navy mt-2")}>
                 {data.titleEnd}
               </span>
             )}
